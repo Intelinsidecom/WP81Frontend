@@ -14,6 +14,7 @@ namespace WP81Frontend
     public partial class MainPage : PhoneApplicationPage
     {
         SoundService S = new SoundService();
+        UserSettings US = new UserSettings();
         // Constructor
         public MainPage()
         {
@@ -25,6 +26,10 @@ namespace WP81Frontend
         // Load data for the ViewModel Items
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
+            if (US.RetrieveSettingBool(UserSettings.LoggedIn) == false && UserSettings.TempGuest == false)
+            {
+                NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
+            }
             if (!App.ViewModel.IsDataLoaded)
             {
                 App.ViewModel.LoadData();
