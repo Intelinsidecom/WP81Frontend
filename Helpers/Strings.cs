@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace WP81Frontend.Helpers
+{
+    public static class Strings
+    {
+        public static string SwipeSound
+        {
+            get
+            {
+                return "Assets/Music/ScreenChange.wav";
+            }
+            set
+            {
+                SwipeSound = value;
+            }
+        }
+    }
+}
