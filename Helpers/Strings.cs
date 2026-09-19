@@ -19,5 +19,17 @@ namespace WP81Frontend.Helpers
                 SwipeSound = value;
             }
         }
+
+        public static string ButtonPressSound
+        {
+            get
+            {
+                return "Assets/Music/ButtonPress.wav";
+            }
+            set
+            {
+                ButtonPressSound = value;
+            }
+        }
     }
 }

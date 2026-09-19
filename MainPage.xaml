@@ -44,11 +44,11 @@
                HorizontalAlignment="Left" 
                VerticalAlignment="Top" 
                Margin="15,10,0,0" />
-        <phone:Pivot Margin="0,80,0,0" SelectionChanged="Panorama_SelectionChanged">
+        <phone:Pivot Margin="0,80,0,0" Name="MainPivot" SelectionChanged="Panorama_SelectionChanged">
 
 
             <!--Pivot item one-->
-            <phone:PivotItem Header="HOME">
+            <phone:PivotItem Header="HOME" Name="Home">
                 <!--Single line list with text wrapping-->
                 <phone:LongListSelector Margin="0,0,-22,0" ItemsSource="{Binding Items}">
                     <phone:LongListSelector.ItemTemplate>
@@ -62,7 +62,7 @@
             </phone:PivotItem>
 
             <!--Pivot item two-->
-            <phone:PivotItem Header="GAMES">
+            <phone:PivotItem Header="GAMES" Name="Games">
                 <!--Double line list with image placeholder and text wrapping using a floating header that scrolls with the content-->
                 <phone:LongListSelector Margin="0,-38,-22,2" ItemsSource="{Binding Items}">
                     <phone:LongListSelector.ListHeaderTemplate>
@@ -91,7 +91,7 @@
             </phone:PivotItem>
 
             <!--Pivot item three-->
-            <phone:PivotItem Header="AVATAR">
+            <phone:PivotItem Header="AVATAR" Name="Avatar">
                 <!--Double wide Pivot with large image placeholders-->
                 <Grid>
                     <StackPanel Margin="0,4,16,0" Orientation="Vertical" VerticalAlignment="Top">

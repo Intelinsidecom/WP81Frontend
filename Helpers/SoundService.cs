@@ -28,15 +28,23 @@ namespace WP81Frontend.Helpers
 
         public void PlayAudio(string path)
         {
-            try
+            // my deadass thought the audio file was incorrect, no, it wasnt even included
+            if (OpenResourceStream(path) != null)
             {
-                Audio = SoundEffect.FromStream(OpenResourceStream(path));
-                if (Audio != null)
-                    Audio.Play();
+                try
+                {
+                    Audio = SoundEffect.FromStream(OpenResourceStream(path));
+                    if (Audio != null)
+                        Audio.Play();
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine("Failed to play sound: " + ex);
+                }
             }
-            catch (Exception ex)
+            else
             {
-                Debug.WriteLine("Failed to play sound: " + ex);
+                Debug.WriteLine("Audio File Doesnt exist...");
             }
         }
     }

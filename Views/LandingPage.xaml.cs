@@ -13,6 +13,7 @@ namespace WP81Frontend.Views
 {
     public partial class LandingPage : PhoneApplicationPage
     {
+        SoundService S = new SoundService();
         public LandingPage()
         {
             InitializeComponent();
@@ -23,6 +24,24 @@ namespace WP81Frontend.Views
             UserSettings.TempGuest = true;
             if (NavigationService.CanGoBack)
                 NavigationService.GoBack();
+        }
+
+        private void Login_Click(object sender, RoutedEventArgs e)
+        {
+            S.PlayAudio(Strings.ButtonPressSound);
+            NavigationService.Navigate(new Uri("/Views/Login.xaml", UriKind.Relative));
+        }
+
+        private void Login_Click_1(object sender, RoutedEventArgs e)
+        {
+            S.PlayAudio(Strings.ButtonPressSound);
+            NavigationService.Navigate(new Uri("/Views/Login.xaml", UriKind.Relative));
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            S.PlayAudio(Strings.ButtonPressSound);
+            NavigationService.Navigate(new Uri("/Views/SignUp.xaml", UriKind.Relative));
         }
     }
 }

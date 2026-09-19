@@ -30,6 +30,11 @@ namespace WP81Frontend
             {
                 NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
             }
+            if (UserSettings.TempGuest == true)
+            {
+                MainPivot.Items.Remove(Home);
+                MainPivot.Items.Remove(Avatar);
+            }
             if (!App.ViewModel.IsDataLoaded)
             {
                 App.ViewModel.LoadData();

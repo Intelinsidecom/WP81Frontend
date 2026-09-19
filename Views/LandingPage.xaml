@@ -36,8 +36,8 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Button Grid.Column="0" Margin="0,0,0,0" Content="Log In"></Button>
-                    <Button Grid.Column="1" Margin="0,0,0,0" Content="Sign Up"></Button>
+                    <Button Grid.Column="0" Margin="0,0,0,0" Name="Login" Click="Login_Click_1"  Content="Log In"></Button>
+                    <Button Grid.Column="1" Margin="0,0,0,0" Content="Sign Up" Click="Button_Click"></Button>
                 </Grid>
                 <Grid Grid.Row="0">
                     <Button Margin="0,0,0,0" Name="GuestButton" Click="GuestButton_Click" Content="Play Now"></Button>
