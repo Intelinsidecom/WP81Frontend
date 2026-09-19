@@ -35,6 +35,15 @@ namespace WP81Frontend
                 MainPivot.Items.Remove(Home);
                 MainPivot.Items.Remove(Avatar);
             }
+            if (US.RetrieveSettingBool(UserSettings.LoggedIn))
+            {
+                ApplicationBarIconButton settingsButton =
+    new ApplicationBarIconButton(
+        new Uri("/Assets/appbtn_search.png", UriKind.Relative))
+    {
+        Text = "Search Users"
+    };
+            }
             if (!App.ViewModel.IsDataLoaded)
             {
                 App.ViewModel.LoadData();
@@ -44,6 +53,20 @@ namespace WP81Frontend
         private void Panorama_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             S.PlayAudio(Strings.SwipeSound);
+        }
+
+        private void ApplicationBarIconButton_Click(object sender, EventArgs e)
+        {
+            // it must be hidden
+            if (US.RetrieveSettingBool(UserSettings.LoggedIn) == true)
+            {
+                NavigationService.Navigate(new Uri("/Views/Search.xaml?type=Users", UriKind.Relative));
+            }
+        }
+
+        private void ApplicationBarIconButton_Click_1(object sender, EventArgs e)
+        {
+            NavigationService.Navigate(new Uri("/Views/Search.xaml?type=Games", UriKind.Relative));
         }
     }
 }
