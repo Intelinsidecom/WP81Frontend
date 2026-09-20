@@ -7,8 +7,6 @@ using System.Threading.Tasks;
 
 namespace WP81Frontend.Helpers
 {
-    //  http helper for keeps cookies between calls
-    // no json stuff, site just serves normal pages over http/https
     public class HttpService
     {
         string baseUrl;
@@ -39,9 +37,9 @@ namespace WP81Frontend.Helpers
         public Task<string> Get(string path)
         {
             HttpWebRequest req = (HttpWebRequest)WebRequest.Create(full(path));
-            req.Method = "GET";
+            req.Method = "get";
             req.CookieContainer = jar;
-            log("--> GET " + full(path));
+            log("-> get " + full(path));
             return readIt(req);
         }
 
@@ -54,10 +52,10 @@ namespace WP81Frontend.Helpers
                 contentType = "application/x-www-form-urlencoded";
 
             HttpWebRequest req = (HttpWebRequest)WebRequest.Create(full(path));
-            req.Method = "POST";
+            req.Method = "post";
             req.ContentType = contentType;
             req.CookieContainer = jar;
-            log("--> POST " + full(path) + " (" + stuff.Length + " chars)");
+            log("-> post " + full(path) + " (" + stuff.Length + " chars)");
 
             byte[] data = Encoding.UTF8.GetBytes(stuff);
             TaskCompletionSource<string> done = new TaskCompletionSource<string>();
@@ -84,7 +82,7 @@ namespace WP81Frontend.Helpers
                 }
                 catch (Exception ex)
                 {
-                    log("<-- POST broke: " + ex.Message);
+                    log("post died " + ex.Message);
                     done.TrySetException(ex);
                 }
             }, null);
@@ -106,7 +104,7 @@ namespace WP81Frontend.Helpers
             }
             catch (Exception ex)
             {
-                log("cookie read broke: " + ex.Message);
+                log("cookie died: " + ex.Message);
             }
             return "";
         }
@@ -114,23 +112,23 @@ namespace WP81Frontend.Helpers
         // quick yes or no if the site answers at all
         public async Task<bool> CheckConnection()
         {
-            log("pokin " + baseUrl + "...");
+            log("poking " + baseUrl + "...");
             try
             {
                 string body = await Get("/");
-                log("site is up (" + (body == null ? 0 : body.Length) + " chars)");
+                log("site lives (" + (body == null ? 0 : body.Length) + " chars)");
                 return true;
             }
             catch (Exception ex)
             {
-                log("site is down: " + ex.Message);
+                log("site died: " + ex.Message);
                 return false;
             }
         }
 
         Task<string> readIt(HttpWebRequest req)
         {
-            log("waiting on " + req.RequestUri);
+            log("waiting for " + req.RequestUri);
             TaskCompletionSource<string> done = new TaskCompletionSource<string>();
 
             req.BeginGetResponse(delegate(IAsyncResult ar)
@@ -165,25 +163,25 @@ namespace WP81Frontend.Helpers
                                 {
                                     using (StreamReader r = new StreamReader(s, Encoding.UTF8))
                                     {
-                                        log("<-- broke " + req.RequestUri + ": " + (int)err.StatusCode + " " + r.ReadToEnd());
+                                        log("<- died " + req.RequestUri + ": " + (int)err.StatusCode + " " + r.ReadToEnd());
                                     }
                                 }
                             }
                         }
                         else
                         {
-                            log("<-- broke " + req.RequestUri + ": " + ex.Message);
+                            log("<- dieded " + req.RequestUri + ": " + ex.Message);
                         }
                     }
                     catch
                     {
-                        log("<-- broke " + req.RequestUri + ": " + ex.Message);
+                        log("<- died " + req.RequestUri + ": " + ex.Message);
                     }
                     done.TrySetException(ex);
                 }
                 catch (Exception ex)
                 {
-                    log("<-- broke " + req.RequestUri + ": " + ex.Message);
+                    log("<- died " + req.RequestUri + ": " + ex.Message);
                     done.TrySetException(ex);
                 }
             }, null);
