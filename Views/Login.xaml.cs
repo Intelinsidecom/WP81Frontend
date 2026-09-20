@@ -15,6 +15,7 @@ namespace WP81Frontend.Views
     public partial class Login : PhoneApplicationPage
     {
         SoundService S = new SoundService();
+        UserSettings U = new UserSettings();
         public Login()
         {
             InitializeComponent();
@@ -47,6 +48,12 @@ namespace WP81Frontend.Views
             if (NavigationService.CanGoBack)
                 S.PlayAudio(Strings.ButtonPressSound);
                 NavigationService.GoBack();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            U.SaveSetting(UserSettings.LoggedIn, true);
+            NavigationService.Navigate(new Uri("/MainPage.xaml", UriKind.Relative));
         }
     }
 }

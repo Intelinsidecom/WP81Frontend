@@ -41,7 +41,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <Button Grid.Column="0" Margin="0,0,0,0" Content="Log In"></Button>
+                    <Button Grid.Column="0" Margin="0,0,0,0" Click="Button_Click" Content="Log In"></Button>
                     <Button Name="Back" Click="Back_Click" Grid.Column="1" Margin="0,0,0,0" Content="Go Back"></Button>
                 </Grid>
             </Grid>

@@ -29,6 +29,7 @@
         </StackPanel>
         <ScrollViewer Grid.Row="1">
             <StackPanel Grid.Row="1" Margin="12,12,12,12" Orientation="Vertical">
+               
                 <Grid MinHeight="150">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"></ColumnDefinition>
