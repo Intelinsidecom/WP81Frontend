@@ -22,14 +22,14 @@ namespace WP81Frontend.Helpers
         {
             get
             {
-                return "LoggedIn";
+                return "username";
             }
         }
         public static string CurrentUserCookie
         {
             get
             {
-                return "LoggedIn";
+                return "cookie";
             }
         }
 

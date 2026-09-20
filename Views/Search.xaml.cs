@@ -40,6 +40,7 @@ namespace WP81Frontend.Views
             }
         }
 
+        // update to have tags for universe/place ids later
         public void PopulateBoxes(int count)
         {
             var myThickness = new Thickness();

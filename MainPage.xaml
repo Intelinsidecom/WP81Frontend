@@ -28,6 +28,7 @@
 
                 <shell:ApplicationBarMenuItem
                     Text="About"
+                    
                     />
             </shell:ApplicationBar.MenuItems>
         </shell:ApplicationBar>

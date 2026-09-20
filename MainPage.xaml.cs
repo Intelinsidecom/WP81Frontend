@@ -15,6 +15,7 @@ namespace WP81Frontend
     {
         SoundService S = new SoundService();
         UserSettings US = new UserSettings();
+        User U = new User();
         // Constructor
         public MainPage()
         {
@@ -38,12 +39,26 @@ namespace WP81Frontend
             if (US.RetrieveSettingBool(UserSettings.LoggedIn))
             {
                 ApplicationBarIconButton settingsButton =
-    new ApplicationBarIconButton(
-        new Uri("/Assets/appbtn_search.png", UriKind.Relative))
-    {
-        Text = "Search Users"
-    };
+                    new ApplicationBarIconButton(new Uri("/Assets/appbtn_search.png", UriKind.Relative))
+                {
+                    Text = "Search Users"
+                };
+                ApplicationBar.Buttons.Add(settingsButton);
+
+                ApplicationBarMenuItem LogOutButton = new ApplicationBarMenuItem
+                {
+                    Text = "Log Out"
+                };
+                // gemini offered this when i searched on how to catch a click, i dont know what lambdas are.
+                LogOutButton.Click += (s, ev) =>
+                {
+                    U.LogOutUser();
+                    NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
+                };
+                ApplicationBar.MenuItems.Add(LogOutButton);
             }
+           
+
             if (!App.ViewModel.IsDataLoaded)
             {
                 App.ViewModel.LoadData();

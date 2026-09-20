@@ -52,7 +52,10 @@ namespace WP81Frontend.Views
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            // if not temp guest false, user would need to restart the app to be able to use it.
+            // someone investigate why is it true anyways?
             U.SaveSetting(UserSettings.LoggedIn, true);
+            UserSettings.TempGuest = false;
             NavigationService.Navigate(new Uri("/MainPage.xaml", UriKind.Relative));
         }
     }

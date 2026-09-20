@@ -21,5 +21,12 @@ namespace WP81Frontend.Helpers
             CurrentUserCookie = Sa.RetrieveSettingString(UserSettings.CurrentUserCookie);
             LoggedIn = Sa.RetrieveSettingBool(UserSettings.LoggedIn);
         }
+
+        public void LogOutUser()
+        {
+            Sa.SaveSetting(UserSettings.CurrentUserCookie, "");
+            Sa.SaveSetting(UserSettings.CurrentUsername, "");
+            Sa.SaveSetting(UserSettings.LoggedIn, false);
+        }
     }
 }
