@@ -17,6 +17,9 @@ namespace WP81Frontend
         SoundService S = new SoundService();
         UserSettings US = new UserSettings();
         User U = new User();
+        private ApplicationBarIconButton settingsButton;
+        private ApplicationBarMenuItem LogOutButton;
+
         // Constructor
         public MainPage()
         {
@@ -51,12 +54,46 @@ namespace WP81Frontend
             bool hasLogOut = ApplicationBar.MenuItems
               .OfType<ApplicationBarMenuItem>()
               .Any(m => m.Text == "Log Out");
+            if (UserSettings.TempGuest)
+            {
+                // what if the user decides to make an account???
+                if (!ApplicationBar.MenuItems
+              .OfType<ApplicationBarMenuItem>()
+              .Any(m => m.Text == "Log In / Sign Up"))
+                {
 
-            if (US.RetrieveSettingBool(UserSettings.LoggedIn))
+
+                ApplicationBarMenuItem SignUpButton = new ApplicationBarMenuItem
+                {
+                    Text = "Log In / Sign Up"
+                };
+                // gemini offered this when i searched on how to catch a click, i dont know what lambdas are.
+                SignUpButton.Click += (s, ev) =>
+                {
+                    U.LogOutUser(); // for good measures
+                    NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
+                    S.PlayAudio(Strings.OverlayOpenSound);
+                };
+                ApplicationBar.MenuItems.Add(SignUpButton);
+                }
+
+                // get rid of log out, search users buttons in case of user trying to find any bugs
+                if (ApplicationBar.Buttons.Contains(settingsButton))
+                {
+                    ApplicationBar.Buttons.Remove(settingsButton);
+                }
+                if (ApplicationBar.MenuItems.Contains(LogOutButton))
+                {
+                    ApplicationBar.MenuItems.Remove(LogOutButton);
+                }
+
+            }
+
+                if (US.RetrieveSettingBool(UserSettings.LoggedIn))
             {
                 if (!hasSearchUsers)
                 {
-                ApplicationBarIconButton settingsButton =
+                settingsButton =
                     new ApplicationBarIconButton(new Uri("/Assets/appbtn_search.png", UriKind.Relative))
                 {
                     Text = "Search Users"
@@ -66,7 +103,7 @@ namespace WP81Frontend
 
                 if (!hasLogOut)
                 {
-                    ApplicationBarMenuItem LogOutButton = new ApplicationBarMenuItem
+                    LogOutButton = new ApplicationBarMenuItem
                     {
                         Text = "Log Out"
                     };
@@ -104,6 +141,11 @@ namespace WP81Frontend
         private void ApplicationBarIconButton_Click_1(object sender, EventArgs e)
         {
             NavigationService.Navigate(new Uri("/Views/Search.xaml?type=Games", UriKind.Relative));
+        }
+
+        private void ApplicationBarMenuItem_Click(object sender, EventArgs e)
+        {
+            NavigationService.Navigate(new Uri("/Views/About.xaml", UriKind.Relative));
         }
     }
 }

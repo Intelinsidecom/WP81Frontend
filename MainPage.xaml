@@ -28,6 +28,7 @@
 
                 <shell:ApplicationBarMenuItem
                     Text="About"
+                    Click="ApplicationBarMenuItem_Click"
                     
                     />
             </shell:ApplicationBar.MenuItems>

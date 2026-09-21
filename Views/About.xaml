@@ -1,0 +1,75 @@
+﻿<phone:PhoneApplicationPage
+    x:Class="WP81Frontend.Views.About"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:phone="clr-namespace:Microsoft.Phone.Controls;assembly=Microsoft.Phone"
+    xmlns:shell="clr-namespace:Microsoft.Phone.Shell;assembly=Microsoft.Phone"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    FontFamily="{StaticResource PhoneFontFamilyNormal}"
+    FontSize="{StaticResource PhoneFontSizeNormal}"
+    Foreground="{StaticResource PhoneForegroundBrush}"
+    SupportedOrientations="Portrait" Orientation="Portrait"
+    mc:Ignorable="d"
+    shell:SystemTray.IsVisible="True">
+
+    <!--LayoutRoot is the root grid where all page content is placed-->
+    <Grid x:Name="LayoutRoot" Background="{StaticResource RbxBlue3}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!--TitlePanel contains the name of the application and page title-->
+        <StackPanel Grid.Row="0" Margin="12,17,12,28">
+            <TextBlock Text="ABOUT" Style="{StaticResource PhoneTextTitle1Style}"/>
+            <StackPanel Margin="0,40,0,0">
+                <TextBlock Text="Special Thanks To:" FontSize="50" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*">
+                        </ColumnDefinition>
+                        <ColumnDefinition Width="3*">
+                        </ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Intel" FontSize="40" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                    <TextBlock Grid.Column="1" Text="Main Project Initiator, Developer" TextWrapping="Wrap" FontSize="30" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*">
+                        </ColumnDefinition>
+                        <ColumnDefinition Width="3*">
+                        </ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="la (?)" FontSize="40" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                    <TextBlock Grid.Column="1" Text="Leaker of 2016 Roblox Source code" TextWrapping="Wrap" FontSize="30" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*">
+                        </ColumnDefinition>
+                        <ColumnDefinition Width="3*">
+                        </ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="You" FontSize="40" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="For Testing this port" TextWrapping="Wrap" FontSize="30" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                </Grid>
+            </StackPanel>
+            <StackPanel Margin="0,10,0,0">
+                <TextBlock Text="Short Backstory:" FontSize="40" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                <Grid>
+                    <TextBlock Grid.Column="1" Text="This port was first worked on around 2025-09-2025-10, but after some technical difficulties, it was abandoned and for a year it remained just as a attempt until i tried again, which resulted in this being read by you..." TextWrapping="Wrap" FontSize="25" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+
+        <!--ContentPanel - place additional content here-->
+        <Grid x:Name="ContentPanel" VerticalAlignment="Bottom" Grid.Row="1" Margin="12,0,12,0">
+            <TextBlock Text="2026 Intelinsidecomputer"  Margin="10,0,0,10">
+                
+            </TextBlock>
+        </Grid>
+    </Grid>
+
+</phone:PhoneApplicationPage>
