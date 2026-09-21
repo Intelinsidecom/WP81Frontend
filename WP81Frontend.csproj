@@ -181,14 +181,13 @@
     <Content Include="Assets\BadgeLogo.png" />
     <Content Include="Assets\ic_action_search.png" />
     <Content Include="Assets\Logo.png" />
-    <Content Include="Assets\Music\ButtonPress.mp3" />
     <Content Include="Assets\Music\ButtonPress.wav" />
     <Content Include="Assets\Music\Error.mp3" />
     <Content Include="Assets\Music\MoveSelection.mp3" />
     <Content Include="Assets\Music\OverlayOpen.mp3" />
+    <Content Include="Assets\Music\OverlayOpen.wav" />
     <Content Include="Assets\Music\PopUp.mp3" />
     <Content Include="Assets\Music\PurchaseSuccess.mp3" />
-    <Content Include="Assets\Music\ScreenChange.mp3" />
     <Content Include="Assets\Music\ScreenChange.wav" />
     <Content Include="Assets\Music\SideMenuSlideIn.mp3" />
     <Content Include="Assets\roblox_logo_red.png" />

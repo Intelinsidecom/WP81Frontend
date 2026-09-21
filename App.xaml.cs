@@ -13,6 +13,8 @@ using WP81Frontend.ViewModels;
 using Microsoft.Xna.Framework;
 using System.Windows.Threading;
 using System.Windows.Controls;
+using System.ComponentModel;
+using WP81Frontend.Helpers;
 
 namespace WP81Frontend
 {
@@ -35,6 +37,7 @@ namespace WP81Frontend
                 return viewModel;
             }
         }
+        
 
         /// <summary>
         /// Provides easy access to the root frame of the Phone Application.
@@ -169,6 +172,8 @@ namespace WP81Frontend
 
             // Handle reset requests for clearing the backstack
             RootFrame.Navigated += CheckForResetNavigation;
+            RootFrame.Navigated += OnBackKeyPress;
+
 
             // Handle contract activation such as a file open or save picker
             PhoneApplicationService.Current.ContractActivated += Application_ContractActivated;
@@ -267,6 +272,24 @@ namespace WP81Frontend
                 }
 
                 throw;
+            }
+        }
+
+        protected void OnBackKeyPress(object s, NavigationEventArgs e)
+        {
+            // useful so its not hardcoded for main page only
+            if (e.NavigationMode == NavigationMode.Back || e.NavigationMode == NavigationMode.New)
+            {
+                // a patch because it just doesnt feel right, it feels perfectly reasonable in main menu
+                if (App.RootFrame.Content is WP81Frontend.Views.LandingPage || App.RootFrame.Content is WP81Frontend.Views.Login || App.RootFrame.Content is WP81Frontend.Views.SignUp)
+                {
+                    // why wasnt there isnt or is not or i just dont know which one to use
+                }
+                else
+                {
+                    SoundService S = new SoundService();
+                    S.PlayAudio(Strings.OverlayOpenSound);
+                }
             }
         }
     }

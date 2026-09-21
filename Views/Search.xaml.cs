@@ -29,7 +29,7 @@ namespace WP81Frontend.Views
                 type = NavigationContext.QueryString["type"];
             }
             SearchBox.Text = "Search " + type;
-            PopulateBoxes(560);
+            PopulateBoxes(6);
         }
 
         private void TextBox_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)

@@ -31,5 +31,17 @@ namespace WP81Frontend.Helpers
                 ButtonPressSound = value;
             }
         }
+
+        public static string OverlayOpenSound
+        {
+            get
+            {
+                return "Assets/Music/OverlayOpen.wav";
+            }
+            set
+            {
+                ButtonPressSound = value;
+            }
+        }
     }
 }

@@ -8,6 +8,7 @@ using System.Windows.Navigation;
 using Microsoft.Phone.Controls;
 using Microsoft.Phone.Shell;
 using WP81Frontend.Helpers;
+using System.ComponentModel;
 
 namespace WP81Frontend.Views
 {
@@ -42,6 +43,12 @@ namespace WP81Frontend.Views
         {
             S.PlayAudio(Strings.ButtonPressSound);
             NavigationService.Navigate(new Uri("/Views/SignUp.xaml", UriKind.Relative));
+        }
+
+        protected override void OnBackKeyPress(CancelEventArgs e)
+        {
+            // prevent going to main page, they will appear as a guest but it will just feel wrong doing that.
+            e.Cancel = true;
         }
     }
 }
