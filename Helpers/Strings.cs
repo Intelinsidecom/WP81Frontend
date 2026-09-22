@@ -43,5 +43,29 @@ namespace WP81Frontend.Helpers
                 ButtonPressSound = value;
             }
         }
+
+        public static string Featured
+        {
+            get
+            {
+                return "Featured";
+            }
+        }
+
+        public static string Popular
+        {
+            get
+            {
+                return "Popular";
+            }
+        }
+
+        public static string TopRated
+        {
+            get
+            {
+                return "Top Rated";
+            }
+        }
     }
 }

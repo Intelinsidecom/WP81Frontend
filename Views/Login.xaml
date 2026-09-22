@@ -25,7 +25,11 @@
             <StackPanel Grid.Row="0" Margin="12,17,12,28">
                 <TextBlock Text="LOGIN" Style="{StaticResource PhoneTextTitle1Style}"/>
 
-                <TextBox Name="UsernameBox" GotFocus="UsernameBox_GotFocus" LostFocus="UsernameBox_LostFocus"></TextBox>
+                <TextBlock FontSize="30" Margin="12,0,0,0" Text="Username">
+                </TextBlock>
+                <TextBox Name="UsernameBox"></TextBox>
+                <TextBlock FontSize="30" Margin="12,-10,0,0" Text="Password">
+                </TextBlock>
                 <PasswordBox Name="PasswordBox"></PasswordBox>
                 <TextBlock Name="Status" Margin="20,0,10,0" Text="" Style="{StaticResource PhoneTextNormalStyle}"></TextBlock>
             </StackPanel>

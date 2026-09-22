@@ -18,28 +18,8 @@ namespace WP81Frontend.Views
         public SignUp()
         {
             InitializeComponent();
-            UsernameBox.Text = "Username";
-            UsernameBox.Foreground = new SolidColorBrush(Colors.Gray);
             // for errors
             Status.Foreground = (SolidColorBrush)Application.Current.Resources["RbxRed1"];
-        }
-
-        private void UsernameBox_GotFocus(object sender, RoutedEventArgs e)
-        {
-            if (UsernameBox.Text == "Username")
-            {
-                UsernameBox.Text = "";
-                UsernameBox.Foreground = new SolidColorBrush(Colors.Black);
-            }
-        }
-
-        private void UsernameBox_LostFocus(object sender, RoutedEventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(UsernameBox.Text))
-            {
-                UsernameBox.Text = "Username";
-                UsernameBox.Foreground = new SolidColorBrush(Colors.Gray);
-            }
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)

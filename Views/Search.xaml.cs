@@ -9,11 +9,13 @@ using Microsoft.Phone.Controls;
 using Microsoft.Phone.Shell;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Collections.ObjectModel;
 
 namespace WP81Frontend.Views
 {
     public partial class Search : PhoneApplicationPage
     {
+
         string type = "";
         public Search()
         {

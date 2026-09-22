@@ -9,6 +9,8 @@ using Microsoft.Phone.Controls;
 using Microsoft.Phone.Shell;
 using WP81Frontend.Helpers;
 using System.ComponentModel;
+using System.Windows.Media;
+using System.Diagnostics;
 
 namespace WP81Frontend
 {
@@ -31,6 +33,10 @@ namespace WP81Frontend
         // Load data for the ViewModel Items
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
+            // insert games
+            FillUpGameSections(Featured);
+            FillUpGameSections(Popular);
+            FillUpGameSections(TopRated);
             if (US.RetrieveSettingBool(UserSettings.LoggedIn) == false && UserSettings.TempGuest == false)
             {
                 NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
@@ -124,6 +130,40 @@ namespace WP81Frontend
             }
         }
 
+        private void FillUpGameSections(Grid WhichGrid)
+        {
+            var myThickness = new Thickness();
+            // 3 should work as you cant scroll them and can only click them
+            for (int i = 0; i < 4 ; i++)
+            {
+
+                    // assume it has collumn property already
+                    if (WhichGrid.Children.Count < 4)
+                    {
+                        // move to function maybe?
+                        // add the border
+                        var _ = new Border();
+                        WhichGrid.Children.Add(_);
+                    // it enumerates from 0
+                        _.Width = 170;
+                    _.Height = 170;
+                    _.SetValue(Grid.ColumnProperty, WhichGrid.Children.Count - 1);
+                        // unhardcode to some sexy fitting color "#FFFFC700"
+                        _.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xC7, 0x00));
+
+                        myThickness.Bottom = 6;
+                        myThickness.Left = 6;
+                        myThickness.Right = 6;
+                        myThickness.Top = 6;
+                        _.Margin = myThickness;
+                    }
+                    else
+                    {
+                    }
+                
+            }
+    }
+
         private void Panorama_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             S.PlayAudio(Strings.SwipeSound);
@@ -146,6 +186,22 @@ namespace WP81Frontend
         private void ApplicationBarMenuItem_Click(object sender, EventArgs e)
         {
             NavigationService.Navigate(new Uri("/Views/About.xaml", UriKind.Relative));
+        }
+
+        private void Featured_Tap(object sender, System.Windows.Input.GestureEventArgs e)
+        {
+            TextBlock obj;
+            Grid obj1;
+            if (sender.GetType() == typeof(TextBlock))
+            {
+                obj = sender as TextBlock;
+                NavigationService.Navigate(new Uri("/Views/Games.xaml?Type=" + obj.Tag, UriKind.Relative));
+            }
+            if (sender.GetType() == typeof(Grid))
+            {
+                obj1 = sender as Grid;
+                NavigationService.Navigate(new Uri("/Views/Games.xaml?Type=" + obj1.Tag, UriKind.Relative));
+            }
         }
     }
 }

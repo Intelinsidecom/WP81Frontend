@@ -37,12 +37,12 @@
                 </Grid>
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*">
+                        <ColumnDefinition Width="2*">
                         </ColumnDefinition>
-                        <ColumnDefinition Width="3*">
+                        <ColumnDefinition Width="2*">
                         </ColumnDefinition>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="la (?)" FontSize="40" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
+                    <TextBlock Grid.Column="0" TextWrapping="Wrap" Text="VR Team employee" FontSize="40" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
                     <TextBlock Grid.Column="1" Text="Leaker of 2016 Roblox Source code" TextWrapping="Wrap" FontSize="30" Style="{StaticResource PhoneTextTitle1Style}"></TextBlock>
                 </Grid>
                 <Grid>
