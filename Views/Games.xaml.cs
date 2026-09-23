@@ -39,6 +39,11 @@ namespace WP81Frontend.Views
             PopulateBoxes(6);
         }
 
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new Uri("/Views/GameView.xaml", UriKind.Relative));
+        }
+
         public void PopulateBoxes(int count)
         {
             var myThickness = new Thickness();
@@ -57,17 +62,19 @@ namespace WP81Frontend.Views
                     {
                         // move to function maybe?
                         // add the border
-                        var _ = new Border();
+                        var _ = new Button();
                         grid.Children.Add(_);
+                        _.BorderThickness = new Thickness(0);
+                        _.Click += Button_Click;
                         // it enumerates from 0
                         _.SetValue(Grid.ColumnProperty, grid.Children.Count - 1);
                         // unhardcode to some sexy fitting color "#FFFFC700"
                         _.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xC7, 0x00));
 
-                        myThickness.Bottom = 6;
-                        myThickness.Left = 6;
-                        myThickness.Right = 6;
-                        myThickness.Top = 6;
+                        myThickness.Bottom = -6;
+                        myThickness.Left = -6;
+                        myThickness.Right = -6;
+                        myThickness.Top = -6;
                         _.Margin = myThickness;
                         // it means there was a good grid
                         placed = true;
@@ -89,16 +96,18 @@ namespace WP81Frontend.Views
                     __.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                     // move to function maybe?
                     // add the border
-                    var ___ = new Border();
+                    var ___ = new Button();
                     __.Children.Add(___);
+                    ___.BorderThickness = new Thickness(0);
+                    ___.Click += Button_Click;
                     // it enumerates from 0
                     ___.SetValue(Grid.ColumnProperty, 0); // the first element
                                                           // unhardcode to some sexy fitting color "#FFFFC700"
                     ___.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xC7, 0x00));
-                    myThickness.Bottom = 6;
-                    myThickness.Left = 6;
-                    myThickness.Right = 6;
-                    myThickness.Top = 6;
+                    myThickness.Bottom = -6;
+                    myThickness.Left = -6;
+                    myThickness.Right = -6;
+                    myThickness.Top = -6;
                     ___.Margin = myThickness;
                 }
             }
