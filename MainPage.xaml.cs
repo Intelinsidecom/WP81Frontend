@@ -34,9 +34,9 @@ namespace WP81Frontend
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             // insert games
-            FillUpGameSections(Featured);
-            FillUpGameSections(Popular);
-            FillUpGameSections(TopRated);
+            FillUpGameSections(Featured,9);
+            FillUpGameSections(Popular,9);
+            FillUpGameSections(TopRated,9);
             if (US.RetrieveSettingBool(UserSettings.LoggedIn) == false && UserSettings.TempGuest == false)
             {
                 NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
@@ -117,6 +117,7 @@ namespace WP81Frontend
                     LogOutButton.Click += (s, ev) =>
                     {
                         U.LogOutUser();
+                        S.PlayAudio(Strings.OverlayOpenSound);
                         NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
                     };
                     ApplicationBar.MenuItems.Add(LogOutButton);
@@ -130,39 +131,39 @@ namespace WP81Frontend
             }
         }
 
-        private void FillUpGameSections(Grid WhichGrid)
+        void FillUpGameSections(StackPanel WhichGrid, int count)
         {
             var myThickness = new Thickness();
             // 3 should work as you cant scroll them and can only click them
-            for (int i = 0; i < 4 ; i++)
+            for (int i = 0; i < count; i++)
             {
 
-                    // assume it has collumn property already
-                    if (WhichGrid.Children.Count < 4)
-                    {
-                        // move to function maybe?
-                        // add the border
-                        var _ = new Border();
-                        WhichGrid.Children.Add(_);
+                // assume it has collumn property already
+                if (WhichGrid.Children.Count < count)
+                {
+                    // move to function maybe?
+                    // add the border
+                    var _ = new Border();
+                    WhichGrid.Children.Add(_);
                     // it enumerates from 0
-                        _.Width = 170;
+                    _.Width = 170;
                     _.Height = 170;
                     _.SetValue(Grid.ColumnProperty, WhichGrid.Children.Count - 1);
-                        // unhardcode to some sexy fitting color "#FFFFC700"
-                        _.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xC7, 0x00));
+                    // unhardcode to some sexy fitting color "#FFFFC700"
+                    _.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xC7, 0x00));
 
-                        myThickness.Bottom = 6;
-                        myThickness.Left = 6;
-                        myThickness.Right = 6;
-                        myThickness.Top = 6;
-                        _.Margin = myThickness;
-                    }
-                    else
-                    {
-                    }
-                
+                    myThickness.Bottom = 6;
+                    myThickness.Left = 6;
+                    myThickness.Right = 6;
+                    myThickness.Top = 6;
+                    _.Margin = myThickness;
+                }
+                else
+                {
+                }
+
             }
-    }
+        }
 
         private void Panorama_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -202,6 +203,19 @@ namespace WP81Frontend
                 obj1 = sender as Grid;
                 NavigationService.Navigate(new Uri("/Views/Games.xaml?Type=" + obj1.Tag, UriKind.Relative));
             }
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Button obj;
+            obj = sender as Button;
+            var type = obj.Tag;
+            NavigationService.Navigate(new Uri("/Views/Games.xaml?Type=" + obj.Tag, UriKind.Relative));
+        }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

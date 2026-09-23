@@ -85,43 +85,50 @@
             <!--Pivot item two-->
             <phone:PivotItem Header="GAMES" Name="Games">
                 <!--Double line list with image placeholder and text wrapping using a floating header that scrolls with the content-->
-                <ScrollViewer>
+                <ScrollViewer Margin="0,20,0,0">
                     <StackPanel>
-                    <TextBlock Tap="Featured_Tap" Tag="Featured" Text="Featured" Margin="10,-10,0,0" FontSize="45"></TextBlock>
-                    <Grid VerticalAlignment="Top">
-
-                        <Grid Tap="Featured_Tap" Tag="Featured" Name="Featured" Height="170" Width="550">
+                        <Grid Margin="10,-10,0,0">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"></ColumnDefinition>
-                                <ColumnDefinition Width="*"></ColumnDefinition>
-                                <ColumnDefinition Width="*"></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
                             </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Top" Tag="Featured" Text="Featured" FontSize="45"></TextBlock>
+                            <Button Tag="Featured" Click="Button_Click" Grid.Column="1" Width="100" Height="60" HorizontalAlignment="Right" Background="Gray" Margin="0,5,0,0" Content="..." Padding="0,-25,0, 0"  FontSize="40"></Button>
                         </Grid>
-                    </Grid>
-                    <TextBlock Tag="Popular" Text="Popular" Margin="10,-10,0,0" FontSize="45"></TextBlock>
-                    <Grid VerticalAlignment="Top">
 
-                        <Grid Tag="Popular" Name="Popular" Height="170" Width="550">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"></ColumnDefinition>
-                                <ColumnDefinition Width="*"></ColumnDefinition>
-                                <ColumnDefinition Width="*"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-                        </Grid>
-                    </Grid>
-                    <TextBlock Tag="Top Rated" Text="Top Rated" Margin="10,-10,0,0" FontSize="45"></TextBlock>
-                    <Grid VerticalAlignment="Top">
+                        <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">
 
-                        <Grid Tag="Top Rated" Name="TopRated" Height="170" Width="550">
+                            <StackPanel Name="Featured" Height="170" Orientation="Horizontal">
+                            </StackPanel>
+                        </ScrollViewer>
+                        <Grid Margin="10,-10,0,0">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"></ColumnDefinition>
-                                <ColumnDefinition Width="*"></ColumnDefinition>
-                                <ColumnDefinition Width="*"></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
                             </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Top" Tag="Popular" Text="Popular" FontSize="45"></TextBlock>
+                            <Button Tag="Popular" Click="Button_Click" Grid.Column="1" Width="100" Height="60" HorizontalAlignment="Right" Background="Gray" Margin="0,5,0,0" Content="..." Padding="0,-25,0, 0"  FontSize="40"></Button>
                         </Grid>
-                    </Grid>
-                </StackPanel>
-                    </ScrollViewer>
+                        <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">
+
+                            <StackPanel Name="Popular" Height="170" Orientation="Horizontal">
+                            </StackPanel>
+                        </ScrollViewer>
+                        <Grid Margin="10,-10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Top" Text="Top Rated" FontSize="45"></TextBlock>
+                            <Button Tag="Top Rated" Click="Button_Click" Grid.Column="1" Width="100" Height="60" HorizontalAlignment="Right" Background="Gray" Margin="0,5,0,0" Content="..." Padding="0,-25,0, 0"  FontSize="40"></Button>
+                        </Grid>
+                        <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">
+
+                            <StackPanel Name="TopRated" Height="170" Orientation="Horizontal">
+                            </StackPanel>
+                        </ScrollViewer>
+                    </StackPanel>
+                </ScrollViewer>
 
             </phone:PivotItem>
 
