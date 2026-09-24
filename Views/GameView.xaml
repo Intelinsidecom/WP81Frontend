@@ -21,14 +21,14 @@
         </Grid.RowDefinitions>
 
         <!--TitlePanel contains the name of the application and page title-->
-        <StackPanel Grid.Row="0" Margin="15,10,0,0" Orientation="Horizontal">
-            <Button Hold="Button_Hold" BorderThickness="0" HorizontalAlignment="Left" Padding="0,0,0,0">
-                <Image Name="BackImage" Height="45" Width="45" VerticalAlignment="Center" Source="/Assets/appbtn_back.png">
+        <StackPanel Height="80" Grid.Row="0" Margin="15,10,0,0" Orientation="Horizontal">
+            <Border Margin="0,0,0,0" CornerRadius="100" Width="45" Height="45">
+                <Image ManipulationCompleted="BackImage_ManipulationCompleted" ManipulationStarted="BackImage_ManipulationStarted" Name="BackImage" Height="45" Width="45" MouseLeftButtonDown="Button_MouseLeftButtonDown" Tap="BackImage_Tap" LostMouseCapture="BackImage_LostMouseCapture" MouseLeftButtonUp="BackImage_MouseLeftButtonUp" VerticalAlignment="Center" Source="/Assets/appbtn_back.png">
+                            </Image>
+            </Border>
 
-                </Image>
-            </Button>
 
-            <TextBlock Text="- Back" VerticalAlignment="Center" Margin="0,-5,0,0" FontSize="45" Style="{StaticResource PhoneTextNormalStyle}"/>
+            <TextBlock Text=" - Back" VerticalAlignment="Center" Margin="0,-6,0,0" FontSize="45" Style="{StaticResource PhoneTextNormalStyle}"/>
         </StackPanel>
         <ScrollViewer Grid.Row="1">
             <StackPanel Name="Content" Grid.Row="1" Margin="12,12,12,12">

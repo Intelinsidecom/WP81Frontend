@@ -67,5 +67,21 @@ namespace WP81Frontend.Helpers
                 return "Top Rated";
             }
         }
+
+        public static string BackImage
+        {
+            get
+            {
+                return "/Assets/appbtn_back.png";
+            }
+        }
+
+        public static string BackImageHold
+        {
+            get
+            {
+                return "/Assets/appbtn_back_hold.png";
+            }
+        }
     }
 }

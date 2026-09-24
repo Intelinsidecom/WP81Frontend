@@ -9,11 +9,13 @@ using Microsoft.Phone.Controls;
 using Microsoft.Phone.Shell;
 using System.Windows.Media;
 using System.Diagnostics;
+using WP81Frontend.Helpers;
 
 namespace WP81Frontend.Views
 {
     public partial class Games : PhoneApplicationPage
     {
+        SoundService S = new SoundService();
         string type = "";
         public Games()
         {
@@ -41,6 +43,7 @@ namespace WP81Frontend.Views
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            S.PlayAudio(Strings.ButtonPressSound);
             NavigationService.Navigate(new Uri("/Views/GameView.xaml", UriKind.Relative));
         }
 
