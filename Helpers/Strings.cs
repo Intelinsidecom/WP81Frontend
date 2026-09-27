@@ -83,5 +83,37 @@ namespace WP81Frontend.Helpers
                 return "/Assets/appbtn_back_hold.png";
             }
         }
+
+        public static string ForwardImage
+        {
+            get
+            {
+                return "/Assets/appbtn_forward.png";
+            }
+        }
+
+        public static string ForwardImageHold
+        {
+            get
+            {
+                return "/Assets/appbtn_forward_hold.png";
+            }
+        }
+
+        public static string FavoriteImage
+        {
+            get
+            {
+                return "/Assets/favorite.png";
+            }
+        }
+
+        public static string FavoritedImage
+        {
+            get
+            {
+                return "/Assets/favorited.png";
+            }
+        }
     }
 }

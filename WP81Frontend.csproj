@@ -198,6 +198,14 @@
   <ItemGroup>
     <Content Include="Assets\appbtn_back.png" />
     <Content Include="Assets\appbtn_back_hold.png" />
+    <Content Include="Assets\appbtn_forward.png" />
+    <Content Include="Assets\appbtn_forward_hold.png" />
+    <Content Include="Assets\favorite.png" />
+    <Content Include="Assets\favorited.png" />
+    <Content Include="Assets\ThumbsDown.png" />
+    <Content Include="Assets\ThumbsDownFilled.png" />
+    <Content Include="Assets\ThumbsUp.png" />
+    <Content Include="Assets\ThumbsUpFilled.png" />
     <Content Include="README_FIRST.txt" />
     <Content Include="Toolkit.Content\ApplicationBar.Add.png" />
     <Content Include="Toolkit.Content\ApplicationBar.Cancel.png" />

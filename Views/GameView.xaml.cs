@@ -21,9 +21,10 @@ namespace WP81Frontend.Views
             InitializeComponent();
         }
 
-        private void Button_Hold(object sender, System.Windows.Input.GestureEventArgs e)
+        protected override void OnNavigatedTo(NavigationEventArgs e)
         {
-
+            // insert games
+            FillUpGameSections(Featured, 9);
         }
 
         private void Button_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
@@ -31,21 +32,61 @@ namespace WP81Frontend.Views
             // Source - https://stackoverflow.com/a/4567065
             // Posted by thomasmartinsen
             // Retrieved 2026-09-24, License - CC BY-SA 2.5
+            if (sender != CarouselForward && sender != FavoriteButton)
+            {
+                Uri uri = new Uri(Strings.BackImageHold, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
+            else if (sender == FavoriteButton || sender == FavoriteButton1)
+            {
+                Uri uri = new Uri(Strings.FavoritedImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
 
-            Uri uri = new Uri(Strings.BackImageHold, UriKind.Relative);
-            ImageSource imgSource = new BitmapImage(uri);
-
-            BackImage.Source =  imgSource;
+            }
+            else
+            {
+                Uri uri = new Uri(Strings.ForwardImageHold, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
 
         }
 
         private void BackImage_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
+            if (sender != CarouselForward && sender != FavoriteButton)
+            {
+                Uri uri = new Uri(Strings.BackImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
+            else if (sender == FavoriteButton || sender == FavoriteButton1)
+            {
+                Uri uri = new Uri(Strings.FavoriteImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
 
-            Uri uri = new Uri(Strings.BackImage, UriKind.Relative);
-            ImageSource imgSource = new BitmapImage(uri);
-
-            BackImage.Source = imgSource;
+            }
+            else
+            {
+                Uri uri = new Uri(Strings.ForwardImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
 
         }
 
@@ -59,31 +100,124 @@ namespace WP81Frontend.Views
 
         private void BackImage_LostMouseCapture(object sender, System.Windows.Input.MouseEventArgs e)
         {
-            Uri uri = new Uri(Strings.BackImage, UriKind.Relative);
-            ImageSource imgSource = new BitmapImage(uri);
+            if (sender != CarouselForward && sender != FavoriteButton)
+            {
+                Uri uri = new Uri(Strings.BackImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
+            else if (sender == FavoriteButton || sender == FavoriteButton1)
+            {
+                Uri uri = new Uri(Strings.FavoriteImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
 
-            BackImage.Source = imgSource;
-
-
-
+            }
+            else
+            {
+                Uri uri = new Uri(Strings.ForwardImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
         }
 
         private void BackImage_ManipulationStarted(object sender, System.Windows.Input.ManipulationStartedEventArgs e)
         {
 
-            Uri uri = new Uri(Strings.BackImageHold, UriKind.Relative);
-            ImageSource imgSource = new BitmapImage(uri);
+            if (sender != CarouselForward && sender != FavoriteButton)
+            {
+                Uri uri = new Uri(Strings.BackImageHold, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
+            else if (sender == FavoriteButton || sender == FavoriteButton1)
+            {
+                Uri uri = new Uri(Strings.FavoritedImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
 
-            BackImage.Source = imgSource;
+            }
+            else
+            {
+                Uri uri = new Uri(Strings.ForwardImageHold, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
         }
 
         private void BackImage_ManipulationCompleted(object sender, System.Windows.Input.ManipulationCompletedEventArgs e)
         {
 
-            Uri uri = new Uri(Strings.BackImage, UriKind.Relative);
-            ImageSource imgSource = new BitmapImage(uri);
+            if (sender != CarouselForward && sender != FavoriteButton)
+            {
+                Uri uri = new Uri(Strings.BackImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
+            else if (sender == FavoriteButton || sender == FavoriteButton1)
+            {
+                Uri uri = new Uri(Strings.FavoriteImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
 
-            BackImage.Source = imgSource;
+            }
+            else
+            {
+                Uri uri = new Uri(Strings.ForwardImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            }
+        }
+        void FillUpGameSections(StackPanel WhichGrid, int count)
+        {
+            var myThickness = new Thickness();
+            // 3 should work as you cant scroll them and can only click them
+            for (int i = 0; i < count; i++)
+            {
+
+                // assume it has collumn property already
+                if (WhichGrid.Children.Count < count)
+                {
+                    // move to function maybe?
+                    // add the border
+                    var _ = new Border();
+                    WhichGrid.Children.Add(_);
+                    // it enumerates from 0
+                    _.Width = 170;
+                    _.Height = 170;
+                    _.SetValue(Grid.ColumnProperty, WhichGrid.Children.Count - 1);
+                    // unhardcode to some sexy fitting color "#FFFFC700"
+                    _.Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0xC7, 0x00));
+
+                    myThickness.Bottom = 6;
+                    myThickness.Left = 6;
+                    myThickness.Right = 6;
+                    myThickness.Top = 6;
+                    _.Margin = myThickness;
+                }
+                else
+                {
+                }
+
+            }
         }
     }
 }
