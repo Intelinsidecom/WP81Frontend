@@ -65,21 +65,137 @@
                HorizontalAlignment="Left" 
                VerticalAlignment="Top" 
                Margin="15,10,0,0" />
+        <Grid Height="85" Width="150" HorizontalAlignment="Right" 
+               VerticalAlignment="Top" Margin="0,0,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition>
+                </ColumnDefinition>
+                <ColumnDefinition Width="3*">
+                </ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Image VerticalAlignment="Center" HorizontalAlignment="Right" Height="40" Width="40" Source="/Assets/icon_ROBUX.png"></Image>
+            <TextBlock Grid.Column="1" FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Center" Name="RobuxCount">
+                            9999999
+            </TextBlock>
+        </Grid>
+
+
         <phone:Pivot Margin="0,80,0,0" Name="MainPivot" SelectionChanged="Panorama_SelectionChanged">
 
 
             <!--Pivot item one-->
             <phone:PivotItem Header="HOME" Name="Home">
-                <!--Single line list with text wrapping-->
-                <phone:LongListSelector Margin="0,0,-22,0" ItemsSource="{Binding Items}">
-                    <phone:LongListSelector.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Margin="0,-6,0,12">
-                                <TextBlock Text="{Binding LineOne}" TextWrapping="Wrap" Style="{StaticResource PhoneTextExtraLargeStyle}" FontSize="{StaticResource PhoneFontSizeExtraLarge}"/>
+                <ScrollViewer VerticalAlignment="Stretch">
+                <StackPanel VerticalAlignment="Stretch">
+
+                <Grid Height="150" VerticalAlignment="Top" Name="ProfileView">
+
+                   <Grid Margin="15,0,0,0" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="150" Grid.Column="0"  CornerRadius="100" Background="Bisque" Height="150">
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Margin="20,0,0,0" Grid.Column="1">
+                                <TextBlock FontSize="25" Margin="5,0,0,0" MaxHeight="100" VerticalAlignment="Top" TextWrapping="Wrap"> Hello, Intelinsidecomputer</TextBlock>
+                                <Grid HorizontalAlignment="Left" VerticalAlignment="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition></ColumnDefinition>
+                                        <ColumnDefinition></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                </Grid>
                             </StackPanel>
-                        </DataTemplate>
-                    </phone:LongListSelector.ItemTemplate>
-                </phone:LongListSelector>
+                    </Grid>
+                </Grid>
+                    <!-- TODO: Remove the background later if it looks better without it -->
+                    <Grid Margin="0,15,0,0" Background="#255880" Height="150" VerticalAlignment="Top" Name="FriendActivityView">
+                        <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="Gray" Visibility="Collapsed" TextAlignment="Center" TextWrapping="Wrap" FontSize="25">Your friends are not online. Play some games and make new friends!</TextBlock>
+                        <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">
+                            <StackPanel Height="150" Name="Friends" Orientation="Horizontal">
+                                <Grid Margin="15,0,0,0" Width="110">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="5*"></RowDefinition>
+                                        <RowDefinition></RowDefinition>
+                                    </Grid.RowDefinitions>
+                                    <Border CornerRadius="100" Background="Green" Grid.Row="0" Height="105">
+                                        <Border Width="20" Height="20" Name="UserStatus" Background="LightGreen" CornerRadius="100" Margin="75,75,0,0"></Border>
+                                    </Border>
+                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-10,0,0" Grid.Row="1" > NDS</TextBlock>
+                                </Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                        <Grid Margin="10,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="3*"></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Top" Tag="Featured" Text="Recently Played" FontSize="45"></TextBlock>
+                            <Button Tag="RecentlyPlayed" Click="Button_Click" Grid.Column="1" Width="100" Height="60" HorizontalAlignment="Right" Background="Gray" Margin="0,5,0,0" Content="..." Padding="0,-25,0, 0"  FontSize="40"></Button>
+                        </Grid>
+
+                        <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">
+
+                            <StackPanel Name="RecentlyPlayed" Height="170" Orientation="Horizontal">
+                            </StackPanel>
+                        </ScrollViewer>
+                        <Grid Margin="10,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition></ColumnDefinition>
+                                <ColumnDefinition></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Top" Tag="Featured" Text="Featured" FontSize="45"></TextBlock>
+                            <Button Tag="Featured" Click="Button_Click" Grid.Column="1" Width="100" Height="60" HorizontalAlignment="Right" Background="Gray" Margin="0,5,0,0" Content="..." Padding="0,-25,0, 0"  FontSize="40"></Button>
+                        </Grid>
+
+                        <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">
+
+                            <StackPanel Name="Featured1" Height="170" Orientation="Horizontal">
+                            </StackPanel>
+                        </ScrollViewer>
+                        <StackPanel>
+                            <TextBlock FontSize="30" Margin="20,10,0,0">My Feed</TextBlock>
+                            <Grid>
+                            
+                                <StackPanel VerticalAlignment="Stretch" Name="Post">
+                                    <Grid Grid.Column="0">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition></RowDefinition>
+                                            <RowDefinition></RowDefinition>
+                                        </Grid.RowDefinitions>
+                                        <TextBox Name="FeedTextbox"></TextBox>
+                                        <Button Grid.Row="1" Background="{StaticResource RbxGreen1}"
+                                                >Share</Button>
+                                    </Grid>
+                                    <StackPanel VerticalAlignment="Stretch" Name="FeedContent">
+                                        <Grid Height="160">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition>
+                                                </ColumnDefinition>
+                                                <ColumnDefinition Width="3*"></ColumnDefinition>
+                                            </Grid.ColumnDefinitions>
+
+                                            <Border VerticalAlignment="Top" Margin="0,20,0,0" HorizontalAlignment="Right" CornerRadius="100" Background="Aqua" Width="90" Height="90">
+                                                    
+                                                </Border>
+                                            <Grid Grid.Column="1">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="3*"></RowDefinition>
+                                                    <RowDefinition Height="4*"></RowDefinition>
+                                                    <RowDefinition Height="2*"></RowDefinition>
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="15,0,0,0"> Intelinsidecomputer</TextBlock>
+                                                <TextBlock Grid.Row="1" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="30,0,0,0"> Hello Everyone</TextBlock>
+                                                <!-- too lazy for coding in date -->
+                                            </Grid>
+                                        </Grid>
+                                    </StackPanel> 
+                        </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+                </ScrollViewer>
             </phone:PivotItem>
 
             <!--Pivot item two-->

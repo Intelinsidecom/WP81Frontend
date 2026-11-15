@@ -36,7 +36,12 @@ namespace WP81Frontend
             // insert games
             FillUpGameSections(Featured,9);
             FillUpGameSections(Popular,9);
+            FillUpGameSections(RecentlyPlayed, 9);
+            FillUpGameSections(Featured1, 9);
             FillUpGameSections(TopRated,9);
+            PopulateFriends();
+            PopulateFeed();
+
             if (US.RetrieveSettingBool(UserSettings.LoggedIn) == false && UserSettings.TempGuest == false)
             {
                 NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
@@ -131,6 +136,21 @@ namespace WP81Frontend
             }
         }
 
+        void PopulateFeed()
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                AddFeed();
+            }
+        }
+        void PopulateFriends()
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                AddAFriend();
+            }
+        }
+
         void FillUpGameSections(StackPanel WhichGrid, int count)
         {
             var myThickness = new Thickness();
@@ -216,6 +236,85 @@ namespace WP81Frontend
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
 
+        }
+        // i dont know how to use templates
+        public void AddAFriend()
+        {
+            Grid _ = new Grid();
+            Friends.Children.Add(_);
+            _.Margin = new Thickness(15, 0, 0, 0);
+            _.Width = 110;
+            RowDefinition Row = new RowDefinition();
+            RowDefinition Row1 = new RowDefinition();
+            Row.Height = new GridLength(5, GridUnitType.Star);
+            _.RowDefinitions.Add(Row);
+            _.RowDefinitions.Add(Row1);
+            Border __ = new Border();
+            _.Children.Add(__);
+            __.CornerRadius = new CornerRadius(100);
+            __.Background = (Brush)Application.Current.Resources["RbxGreen1"];
+            __.Height = 105;
+            Border ___ = new Border();
+            __.Child = ___;
+            ___.Width = 20;
+            ___.Height = 20;
+            ___.Background = (Brush)Application.Current.Resources["RbxGreen3"];
+            ___.CornerRadius = new CornerRadius(100);
+            ___.Margin = new Thickness(75, 75, 0, 0);
+            TextBlock ____ = new TextBlock();
+            _.Children.Add(____);
+            ____.Text = "NDS";
+            ____.HorizontalAlignment = HorizontalAlignment.Center;
+            ____.VerticalAlignment = VerticalAlignment.Top;
+            ____.Margin = new Thickness(0, -10, 0, 0);
+            ____.SetValue(Grid.RowProperty, 1);
+        }
+
+        public void AddFeed()
+        {
+            Grid _ = new Grid();
+            FeedContent.Children.Add(_);
+            ColumnDefinition Column1 = new ColumnDefinition();
+            ColumnDefinition Column2 = new ColumnDefinition();
+            Column2.Width = new GridLength(3, GridUnitType.Star);
+            _.ColumnDefinitions.Add(Column1);
+            _.ColumnDefinitions.Add(Column2);
+            Border __ = new Border();
+            __.VerticalAlignment = VerticalAlignment.Top;
+            __.Margin = new Thickness(0, 20, 0, 0);
+            __.HorizontalAlignment = HorizontalAlignment.Right;
+            __.CornerRadius = new CornerRadius(100);
+            __.Background = (Brush)Application.Current.Resources["RbxGreen1"];
+            __.Height = 90;
+            __.Width = 90;
+            _.Children.Add(__);
+            Grid ___ = new Grid();
+            _.Children.Add(___);
+            ___.SetValue(Grid.ColumnProperty, 1);
+            RowDefinition Row1 = new RowDefinition();
+            RowDefinition Row2 = new RowDefinition();
+            RowDefinition Row3 = new RowDefinition();
+            Row1.Height = new GridLength(3, GridUnitType.Star);
+            Row2.Height = new GridLength(4, GridUnitType.Star);
+            Row3.Height = new GridLength(2, GridUnitType.Star);
+            ___.RowDefinitions.Add(Row1);
+            ___.RowDefinitions.Add(Row2);
+            ___.RowDefinitions.Add(Row3);
+            TextBlock ____ = new TextBlock();
+            ___.Children.Add(____);
+            ____.SetValue(Grid.RowProperty, 0);
+            ____.VerticalAlignment = VerticalAlignment.Bottom;
+            ____.HorizontalAlignment = HorizontalAlignment.Left;
+            ____.Margin = new Thickness(15,0,0,0);
+            ____.Text = "Intel";
+            TextBlock _____ = new TextBlock();
+            ___.Children.Add(_____);
+            _____.SetValue(Grid.RowProperty, 1);
+            _____.VerticalAlignment = VerticalAlignment.Top;
+            _____.HorizontalAlignment = HorizontalAlignment.Left;
+            _____.Margin = new Thickness(30, 0, 0, 0);
+            _____.TextWrapping = TextWrapping.Wrap;
+            _____.Text = " Hello Everyone";
         }
     }
 }

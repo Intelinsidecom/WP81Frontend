@@ -202,6 +202,7 @@
     <Content Include="Assets\appbtn_forward_hold.png" />
     <Content Include="Assets\favorite.png" />
     <Content Include="Assets\favorited.png" />
+    <Content Include="Assets\icon_ROBUX.png" />
     <Content Include="Assets\ThumbsDown.png" />
     <Content Include="Assets\ThumbsDownFilled.png" />
     <Content Include="Assets\ThumbsUp.png" />
