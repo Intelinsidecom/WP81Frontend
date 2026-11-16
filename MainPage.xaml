@@ -60,7 +60,7 @@
          <!--Pivot control-->
 
         <Image Source="/Assets/roblox_logo_red.png" 
-               Height="65" 
+               Height="60" 
 
                HorizontalAlignment="Left" 
                VerticalAlignment="Top" 
@@ -80,7 +80,7 @@
         </Grid>
 
 
-        <phone:Pivot Margin="0,80,0,0" Name="MainPivot" SelectionChanged="Panorama_SelectionChanged">
+        <phone:Pivot Margin="0,50,0,0" Name="MainPivot" SelectionChanged="Panorama_SelectionChanged">
 
 
             <!--Pivot item one-->
