@@ -115,5 +115,21 @@ namespace WP81Frontend.Helpers
                 return "/Assets/favorited.png";
             }
         }
+
+        public static string SearchImage
+        {
+            get
+            {
+                return "/Assets/icon_search_white.png";
+            }
+        }
+
+        public static string SearchImageBlack
+        {
+            get
+            {
+                return "/Assets/icon_search_black.png";
+            }
+        }
     }
 }

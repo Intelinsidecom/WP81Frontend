@@ -1,21 +1,23 @@
 ﻿using System;
-using System.Net;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Navigation;
 using Microsoft.Phone.Controls;
 using Microsoft.Phone.Shell;
 using WP81Frontend.Helpers;
-using System.ComponentModel;
 using System.Windows.Media;
-using System.Diagnostics;
+using System.Windows.Media.Imaging;
+using System.Threading;
+using System.Windows.Threading;
 
 namespace WP81Frontend
 {
     public partial class MainPage : PhoneApplicationPage
     {
+        int _angle = 0;
         SoundService S = new SoundService();
         UserSettings US = new UserSettings();
         User U = new User();
@@ -316,5 +318,58 @@ namespace WP81Frontend
             _____.TextWrapping = TextWrapping.Wrap;
             _____.Text = " Hello Everyone";
         }
+
+        private void Search_ManipulationCompleted(object sender, System.Windows.Input.ManipulationCompletedEventArgs e)
+        {
+            Uri uri = new Uri(Strings.SearchImage, UriKind.Relative);
+            ImageSource imgSource = new BitmapImage(uri);
+            Image bs = (Image)sender;
+            bs = sender as Image;
+            bs.Source = imgSource;
+        }
+
+        private void Search_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+                Uri uri = new Uri(Strings.SearchImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+        }
+
+        private void Search_Tap(object sender, System.Windows.Input.GestureEventArgs e)
+        {
+            S.PlayAudio(Strings.ButtonPressSound);
+            NavigationService.Navigate(new Uri("/Views/Search.xaml?type=Games", UriKind.Relative));
+
+        }
+
+        private void Search_LostMouseCapture(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+                Uri uri = new Uri(Strings.SearchImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+        }
+
+        private void Search_ManipulationStarted(object sender, System.Windows.Input.ManipulationStartedEventArgs e)
+        {
+                Uri uri = new Uri(Strings.SearchImageBlack, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+        }
+        private void Button_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            Uri uri = new Uri(Strings.SearchImageBlack, UriKind.Relative);
+            ImageSource imgSource = new BitmapImage(uri);
+            Image bs = (Image)sender;
+            bs = sender as Image;
+            bs.Source = imgSource;
+        }
+
+        
     }
 }

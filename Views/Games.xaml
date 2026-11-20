@@ -22,16 +22,11 @@
             <RowDefinition Height="4*"></RowDefinition>
             
         </Grid.RowDefinitions>
-        <Image Grid.Row="0" Source="/Assets/roblox_logo_red.png" 
-               Height="65" 
-
-               HorizontalAlignment="Left" 
-               VerticalAlignment="Top" 
-               Margin="15,10,0,0" />
+        
         <!--TitlePanel contains the name of the application and page title-->
-        <StackPanel Grid.Row="0" Margin="12,80,12,0">
+        <StackPanel Grid.Row="0" Margin="12,0,12,0">
 
-            <TextBlock TextWrapping="Wrap" FontStretch="Condensed" Name="TopText" Text="GAMES" Margin="9,0,0,0" Style="{StaticResource PhoneTextTitle1Style}"/>
+            <TextBlock TextWrapping="Wrap" FontStretch="Condensed" Name="TopText" Text="GAMES" Margin="9,-7,0,0" Style="{StaticResource PhoneTextTitle1Style}"/>
 
         </StackPanel>
         <ScrollViewer Grid.Row="1">
