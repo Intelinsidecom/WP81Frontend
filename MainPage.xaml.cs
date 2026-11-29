@@ -17,6 +17,8 @@ namespace WP81Frontend
 {
     public partial class MainPage : PhoneApplicationPage
     {
+        static Uri uri = new Uri(Strings.AddFriend, UriKind.Relative);
+        ImageSource imgSource = new BitmapImage(uri);
         int _angle = 0;
         SoundService S = new SoundService();
         UserSettings US = new UserSettings();
@@ -43,6 +45,10 @@ namespace WP81Frontend
             FillUpGameSections(TopRated,9);
             PopulateFriends();
             PopulateFeed();
+            for (int i = 0; i < 200; i++)
+            {
+                CreateFriendBox(MyFriends);
+            }
 
             if (US.RetrieveSettingBool(UserSettings.LoggedIn) == false && UserSettings.TempGuest == false)
             {
@@ -57,6 +63,14 @@ namespace WP81Frontend
                 if (MainPivot.Items.Contains(Avatar))
                 {
                     MainPivot.Items.Remove(Avatar);
+                }
+                if (MainPivot.Items.Contains(Avatar))
+                {
+                    MainPivot.Items.Remove(Avatar);
+                }
+                if (MainPivot.Items.Contains(FriendsTab))
+                {
+                    MainPivot.Items.Remove(FriendsTab);
                 }
             }
             // ai suggestion, => means foreach here
@@ -209,6 +223,10 @@ namespace WP81Frontend
         private void ApplicationBarMenuItem_Click(object sender, EventArgs e)
         {
             NavigationService.Navigate(new Uri("/Views/About.xaml", UriKind.Relative));
+        }
+        private void ApplicationBarMenuItemSettings_Click(object sender, EventArgs e)
+        {
+            NavigationService.Navigate(new Uri("/Views/Settings.xaml", UriKind.Relative));
         }
 
         private void Featured_Tap(object sender, System.Windows.Input.GestureEventArgs e)
@@ -370,6 +388,61 @@ namespace WP81Frontend
             bs.Source = imgSource;
         }
 
-        
+        private void AddFriend_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            Uri uri = new Uri(Strings.AddFriendHold, UriKind.Relative);
+            ImageSource imgSource = new BitmapImage(uri);
+            Image bs = (Image)sender;
+            bs = sender as Image;
+            bs.Source = imgSource;
+
+        }
+
+        private void AddFriend_LostMouseCapture(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            Uri uri = new Uri(Strings.AddFriend, UriKind.Relative);
+            ImageSource imgSource = new BitmapImage(uri);
+            Image bs = (Image)sender;
+            bs = sender as Image;
+            bs.Source = imgSource;
+        }
+
+        public void CreateFriendBox(StackPanel stack)
+        {
+            Grid _ = new Grid();
+            stack.Children.Add(_);
+            _.Height = 140;
+            ColumnDefinition Column1 = new ColumnDefinition();
+            ColumnDefinition Column2 = new ColumnDefinition();
+            ColumnDefinition Column3 = new ColumnDefinition();
+            Column2.Width = new GridLength(1.5, GridUnitType.Star);
+            Column3.Width = new GridLength(0.5, GridUnitType.Star);
+            _.ColumnDefinitions.Add(Column1);
+            _.ColumnDefinitions.Add(Column2);
+            _.ColumnDefinitions.Add(Column3);
+            Border __ = new Border();
+            __.Height = 115;
+            __.Background = (Brush)Application.Current.Resources["RbxGreen1"];
+            __.CornerRadius = new CornerRadius(100);
+            __.Width = 115;
+            _.Children.Add(__);
+            TextBlock ___ = new TextBlock();
+            ___.Text = "Intel";
+            ___.Margin = new Thickness(20, 10, 0, 0);
+            ___.FontSize = 30;
+            ___.TextWrapping = TextWrapping.Wrap;
+            _.Children.Add(___);
+            ___.SetValue(Grid.ColumnProperty, 1);
+            Image ____ = new Image();
+            ____.MouseLeftButtonDown += AddFriend_MouseLeftButtonDown;
+            ____.LostMouseCapture += AddFriend_LostMouseCapture;
+            ____.MouseLeftButtonUp += AddFriend_LostMouseCapture;
+            _.Children.Add(____);
+            ____.SetValue(Grid.ColumnProperty, 2);
+            ____.Height = 50;
+
+            ____.Source = imgSource;
+
+        }
     }
 }

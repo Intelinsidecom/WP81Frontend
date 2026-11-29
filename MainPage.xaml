@@ -25,6 +25,7 @@
             <shell:ApplicationBar.MenuItems>
                 <shell:ApplicationBarMenuItem
                     Text="Settings"
+                    Click="ApplicationBarMenuItemSettings_Click"
                     />
 
                 <shell:ApplicationBarMenuItem
@@ -73,7 +74,7 @@
                 <ColumnDefinition Width="1.3*">
                 </ColumnDefinition>
             </Grid.ColumnDefinitions>
-            <Image ManipulationCompleted="Search_ManipulationCompleted" ManipulationStarted="Search_ManipulationStarted" Name="Search" MouseLeftButtonDown="Button_MouseLeftButtonDown" Tap="Search_Tap" LostMouseCapture="Search_LostMouseCapture" MouseLeftButtonUp="Search_MouseLeftButtonUp" Source="/Assets/icon_search_white.png" Height="40" HorizontalAlignment="Left">
+            <Image Name="Search" MouseLeftButtonDown="Button_MouseLeftButtonDown" Tap="Search_Tap" LostMouseCapture="Search_LostMouseCapture" MouseLeftButtonUp="Search_MouseLeftButtonUp" Source="/Assets/icon_search_white.png" Height="40" HorizontalAlignment="Left">
                 
             </Image>
             <Image VerticalAlignment="Center" HorizontalAlignment="Right" Height="40" Width="40" Source="/Assets/icon_ROBUX.png"></Image>
@@ -299,6 +300,70 @@
                         <Image Source="http://www.freblx.com/download.png"></Image>
                     </Grid>
                 </StackPanel>
+            </phone:PivotItem>
+
+            <phone:PivotItem Header="FRIENDS" Name="FriendsTab">
+                <phone:Pivot Margin="0,-30,0,0" Name="FriendsPivot"  SelectionChanged="Panorama_SelectionChanged">
+                    <phone:PivotItem Header="friends">
+                        <ScrollViewer VerticalAlignment="Stretch" 
+                          VerticalScrollBarVisibility="Auto">
+                            <StackPanel Name="MyFriends" Margin="0,0,0,80">
+
+                                <Grid Height="140">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition></ColumnDefinition>
+                                        <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                                        <ColumnDefinition Width="0.5*"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Height="115" Background="Aquamarine" CornerRadius="100" Width="115">
+
+                                    </Border>
+                                    <TextBlock Text="Intel" Margin="20,10,0,0" FontSize="30" TextWrapping="Wrap" Grid.Column="1"></TextBlock>
+                                    <Image MouseLeftButtonDown="AddFriend_MouseLeftButtonDown" Tap="Search_Tap" LostMouseCapture="AddFriend_LostMouseCapture"  MouseLeftButtonUp="AddFriend_LostMouseCapture" Name="AddFriend" Grid.Column="2" Height="50" Source="/Assets/ic-add.png"></Image>
+                                </Grid>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </phone:PivotItem>
+                    <phone:PivotItem Header="following">
+
+                    </phone:PivotItem>
+                    <phone:PivotItem Header="followers">
+
+                    </phone:PivotItem>
+                    <phone:PivotItem Header="requests">
+                        <StackPanel>
+                            <Grid Height="190">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition></ColumnDefinition>
+                                        <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                                        <ColumnDefinition Width="0.5*"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Height="115" Background="Aquamarine" CornerRadius="100" Width="115">
+
+                                    </Border>
+                                    <TextBlock Text="Intel" Margin="20,10,0,0" FontSize="30" TextWrapping="Wrap" Grid.Column="1"></TextBlock>
+
+                                </Grid>
+
+                                <Grid Grid.Row="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition></ColumnDefinition>
+                                        <ColumnDefinition></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Padding="0,-5,0,0">Accept</Button>
+                                    <Button Grid.Column="1" Padding="0,-5,0,0">Decline</Button>
+                                </Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="2*"></RowDefinition>
+                                    <RowDefinition></RowDefinition>
+                                </Grid.RowDefinitions>
+
+                            </Grid>
+                        </StackPanel>
+                    </phone:PivotItem>
+                </phone:Pivot>
+
             </phone:PivotItem>
 
             <!--

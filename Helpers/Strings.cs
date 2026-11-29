@@ -131,5 +131,21 @@ namespace WP81Frontend.Helpers
                 return "/Assets/icon_search_black.png";
             }
         }
+
+        public static string AddFriend
+        {
+            get
+            {
+                return "/Assets/ic-add.png";
+            }
+        }
+
+        public static string AddFriendHold
+        {
+            get
+            {
+                return "/Assets/ic-add-down.png";
+            }
+        }
     }
 }
