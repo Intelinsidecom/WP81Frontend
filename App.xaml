@@ -37,6 +37,25 @@
             <SolidColorBrush x:Key="RbxRed1" Color="#FFE2231A" />
             <SolidColorBrush x:Key="RbxTextLight" Color="#7F757575" />
             <SolidColorBrush x:Key="RbxRed2" Color="#FFFD2843" />
+        <SolidColorBrush x:Key="Lime" Color="#FFA4C400" />
+        <SolidColorBrush x:Key="Green" Color="#FF60A917" />
+        <SolidColorBrush x:Key="Emerald" Color="#FF008A00" />
+        <SolidColorBrush x:Key="Teal" Color="#FF00ABA9" />
+        <SolidColorBrush x:Key="Cyan" Color="#FF1BA1E2" />
+        <SolidColorBrush x:Key="Cobalt" Color="#FF0050EF" />
+        <SolidColorBrush x:Key="Indigo" Color="#FF6A00FF" />
+        <SolidColorBrush x:Key="Pink" Color="#FFF472D0" />
+        <SolidColorBrush x:Key="Magenta" Color="#FFD80073" />
+        <SolidColorBrush x:Key="Crimson" Color="#FFA20025" />
+        <SolidColorBrush x:Key="Red" Color="#FFE51400" />
+        <SolidColorBrush x:Key="Orange" Color="#FFFA6800" />
+        <SolidColorBrush x:Key="Amber" Color="#FFF0A30A" />
+        <SolidColorBrush x:Key="Yellow" Color="#FFE3C800" />
+        <SolidColorBrush x:Key="Brown" Color="#FF825A2C" />
+        <SolidColorBrush x:Key="Olive" Color="#FF6D8764" />
+        <SolidColorBrush x:Key="Steel" Color="#FF647687" />
+        <SolidColorBrush x:Key="Mauve" Color="#FF76608A" />
+        <SolidColorBrush x:Key="Sienna" Color="#FFA0522D" />
 
 
         <local:LocalizedStrings xmlns:local="clr-namespace:WP81Frontend" x:Key="LocalizedStrings"/>

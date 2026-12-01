@@ -45,10 +45,10 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <RadioButton Grid.Column="0">
+                    <RadioButton Grid.Column="0" Name="Male">
                         Male
                     </RadioButton>
-                    <RadioButton Grid.Column="1">
+                    <RadioButton Grid.Column="1" Name="Female">
                         Female
                     </RadioButton>
                 </Grid>
@@ -61,7 +61,7 @@
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <TextBlock Name="Status" Margin="20,0,0,0" FontSize="30" Text="" Style="{StaticResource PhoneTextNormalStyle}"></TextBlock>
+                <TextBlock Name="Status" TextWrapping="Wrap" Margin="20,0,0,0" FontSize="30" Text="" Style="{StaticResource PhoneTextNormalStyle}"></TextBlock>
                 <Grid Grid.Row="1">
                     
                     <Grid.ColumnDefinitions>
@@ -69,7 +69,7 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <Button Grid.Column="1" Margin="0,0,0,0" Content="Sign Up"></Button>
+                    <Button Grid.Column="1" Margin="0,0,0,0" Name="SignUpButon" Click="SignUp_Click" Content="Sign Up"></Button>
                     <Button Name="Back" Click="Back_Click" Grid.Column="0" Margin="0,0,0,0" Content="Go Back"></Button>
                 </Grid>
             </Grid>

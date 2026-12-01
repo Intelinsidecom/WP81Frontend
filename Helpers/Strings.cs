@@ -147,5 +147,85 @@ namespace WP81Frontend.Helpers
                 return "/Assets/ic-add-down.png";
             }
         }
+
+        public static string WebErrorMessageIdentifier
+        {
+            get
+            {
+                return "5N5DFG87D7BJSV67GGBMS";
+            }
+        }
+
+        public static string BaseUrl
+        {
+            get
+            {
+                return "freblx.com";
+            }
+        }
+
+        public static string WWWBaseUrl
+        {
+            get
+            {
+                return HttpsString + "www." + BaseUrl;
+            }
+        }
+
+        public static string ApiBaseUrl
+        {
+            get
+            {
+                return HttpsString + "api." + BaseUrl;
+            }
+        }
+
+        public static string HttpsString
+        {
+            get
+            {
+                return "https://";
+            }
+        }
+
+        public static string HttpString
+        {
+            get
+            {
+                return "http://";
+            }
+        }
+
+        public static string ApiLoginEndpoint
+        {
+            get
+            {
+                return "/login/v1";
+            }
+        }
+
+        public static string UsernameValidateEndpoint
+        {
+            get
+            {
+                return "/signup/is-username-valid";
+            }
+        }
+
+        public static string PasswordValidateEndpoint
+        {
+            get
+            {
+                return "/signup/is-password-valid";
+            }
+        }
+
+        public static string SignUpEndpoint
+        {
+            get
+            {
+                return "/signup/v1";
+            }
+        }
     }
 }

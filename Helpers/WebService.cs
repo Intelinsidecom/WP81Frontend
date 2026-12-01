@@ -1,0 +1,97 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Windows.Web.Http;
+using Windows.Storage.Streams;
+using Windows.Web.Http.Headers;
+using Windows.Web.Http.Filters;
+
+namespace WP81Frontend.Helpers
+{
+    public class WebService
+    {
+        public async Task<string> SendGETRequest(WebRequest a, string url, bool login = false)
+        {
+            var filter = new HttpBaseProtocolFilter();
+            var message = new HttpRequestMessage(HttpMethod.Get, new Uri(url));
+            UserSettings U = new UserSettings();
+            foreach (string header in a.Headers)
+            {
+                message.Headers.Accept.TryParseAdd(header);
+            }
+            message.Content = new HttpStringContent(
+               a.data,
+                Windows.Storage.Streams.UnicodeEncoding.Utf8, "application/json");
+            var client = new HttpClient();
+            var result = await client.GetAsync(new Uri(url));
+
+            if (!result.IsSuccessStatusCode)
+            {
+                // update to specify actual web error reason
+                return Strings.WebErrorMessageIdentifier;
+            }
+            HttpCookieCollection cookies = filter.CookieManager.GetCookies(new Uri(url));
+            if (login)
+            {
+                foreach (HttpCookie cookie in cookies)
+                {
+                    if (cookie.Name.Contains("ROBLOSECURITY"))
+                    {
+                        U.SaveSetting(UserSettings.CurrentUserCookie, cookie.Value);
+                    }
+                    System.Diagnostics.Debug.WriteLine(
+                        cookie.Name + "=" + cookie.Value);
+                }
+            }
+
+            // Get ids from result
+            return (await result.Content.ReadAsStringAsync());
+        }
+
+        public async Task<string> SendPOSTRequest(WebRequest a, string url, bool login = false)
+        {
+            var filter = new HttpBaseProtocolFilter();
+            UserSettings U = new UserSettings();
+            
+            var client = new HttpClient(filter);
+            foreach (string header in a.Headers)
+            {
+                client.DefaultRequestHeaders.TryAppendWithoutValidation(header, "");
+            }
+            var result = await client.PostAsync(new Uri(url), new HttpStringContent(
+               a.data,
+                Windows.Storage.Streams.UnicodeEncoding.Utf8, "application/json"));
+
+            if (!result.IsSuccessStatusCode)
+            {
+                // update to specify actual web error reason
+                return Strings.WebErrorMessageIdentifier;
+            }
+            HttpCookieCollection cookies = filter.CookieManager.GetCookies(new Uri(url));
+            if (login)
+            {
+                foreach (HttpCookie cookie in cookies)
+                {
+                    if (cookie.Name.Contains("ROBLOSECURITY"))
+                    {
+                        U.SaveSetting(UserSettings.CurrentUserCookie, cookie.Value);
+                    }
+                    System.Diagnostics.Debug.WriteLine(
+                        cookie.Name + "=" + cookie.Value);
+                }
+            }
+
+            // Get ids from result
+            return (await result.Content.ReadAsStringAsync());
+        }
+    }
+
+    public class WebRequest
+    {
+        public string data = "";
+        public string[] Headers = new string[] {"",""};
+
+    }
+}

@@ -99,6 +99,7 @@
     <Compile Include="Helpers\SoundService.cs" />
     <Compile Include="Helpers\Strings.cs" />
     <Compile Include="Helpers\User.cs" />
+    <Compile Include="Helpers\WebService.cs" />
     <Compile Include="LocalizedStrings.cs" />
     <Compile Include="MainPage.xaml.cs">
       <DependentUpon>MainPage.xaml</DependentUpon>

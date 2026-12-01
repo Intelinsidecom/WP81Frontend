@@ -8,9 +8,9 @@ using Newtonsoft.Json.Linq;
 
 namespace WP81Frontend.Helpers
 {
-    public class JSONParser
+    public static class JSONParser
     {
-        public JObject StringToJson(string JSON)
+        public static JObject StringToJson(string JSON)
         {
             JObject json = JObject.Parse(JSON);
             return json;
