@@ -6,12 +6,51 @@ using System.Threading.Tasks;
 
 namespace WP81Frontend.Helpers
 {
+    public class Feed
+    {
+        public string Username = "";
+        public int Id = 0;
+        public string AvatarUri = "";
+        public string Message = "";
+        // maybe i do add this? i recently learned about dates more
+        public DateTime Created;
+
+        public Feed(string U, int UA, string A, string AT = "", DateTime DT = new DateTime())
+        {
+            Username = U;
+            Id = UA;
+            AvatarUri = A;
+            Message = AT;
+            Created = DT;
+        }
+    }
+
+    public class Friend
+    {
+        public string Username = "";
+        public int UserId = 0;
+        public string AvatarUri = "";
+        public string AlternateText = "";
+
+        public Friend(string U, int UA, string A, string AT = "")
+        {
+            Username = U;
+            UserId = UA;
+            AvatarUri = A;
+            AlternateText = AT;
+        }
+    }
+
+    
+
     public class User
     {
         // for saving stuff
         WP81Frontend.Helpers.UserSettings Sa = new WP81Frontend.Helpers.UserSettings();
         public string CurrentUsername = "";
         public string CurrentUserCookie = "";
+        public string CurrentRobux = "0";
+        public string UserId = "1";
         public bool LoggedIn = false;
 
         public User()
@@ -19,6 +58,8 @@ namespace WP81Frontend.Helpers
             // add more later
             CurrentUsername = Sa.RetrieveSettingString(UserSettings.CurrentUsername);
             CurrentUserCookie = Sa.RetrieveSettingString(UserSettings.CurrentUserCookie);
+            CurrentRobux = Sa.RetrieveSettingString(UserSettings.CurrentRobux);
+            UserId = Sa.RetrieveSettingString(UserSettings.UserID);
             LoggedIn = Sa.RetrieveSettingBool(UserSettings.LoggedIn);
         }
 
@@ -26,6 +67,8 @@ namespace WP81Frontend.Helpers
         {
             Sa.SaveSetting(UserSettings.CurrentUserCookie, "");
             Sa.SaveSetting(UserSettings.CurrentUsername, "");
+            Sa.SaveSetting(UserSettings.CurrentRobux, "0");
+            Sa.SaveSetting(UserSettings.UserID, "");
             Sa.SaveSetting(UserSettings.LoggedIn, false);
         }
     }

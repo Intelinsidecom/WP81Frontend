@@ -227,5 +227,78 @@ namespace WP81Frontend.Helpers
                 return "/signup/v1";
             }
         }
+
+        public static string BalanceEndpoint
+        {
+            get
+            {
+                return "/my/balance";
+            }
+        }
+
+        public static string UserInfoEndpoint
+        {
+            get
+            {
+                return "/users/account-info";
+            }
+        }
+
+        public static string AvatarEndpoint
+        {
+            get
+            {
+                return "/Thumbs/Avatar.ashx";
+            }
+        }
+
+        public static string HeadshotEndpoint
+        {
+            get
+            {
+                return "/headshot-thumbnail/image";
+            }
+        }
+
+        public static string FriendsEndpoint
+        {
+            get
+            {
+                return "/friends/json";
+            }
+        }
+
+        public static string RecentlyVisitedEndpoint
+        {
+            get
+            {
+                return "/home/recently-visited-places";
+            }
+        }
+
+        public static string FavoriteGamesEndpoint
+        {
+            get
+            {
+                return "/user/favorites/places";
+            }
+        }
+
+        // never existed on official roblox
+        public static string MyFeedEndpoint
+        {
+            get
+            {
+                return "/user/feed";
+            }
+        }
+
+        public static string SetStatusEndpoint
+        {
+            get
+            {
+                return "/home/updatestatus";
+            }
+        }
     }
 }

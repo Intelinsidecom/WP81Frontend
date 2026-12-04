@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.IO.IsolatedStorage;
+using System.Diagnostics;
 
 namespace WP81Frontend.Helpers
 {
@@ -25,11 +26,26 @@ namespace WP81Frontend.Helpers
                 return "username";
             }
         }
+        public static string CurrentRobux
+        {
+            get
+            {
+                return "robux";
+            }
+        }
         public static string CurrentUserCookie
         {
             get
             {
                 return "cookie";
+            }
+        }
+
+        public static string UserID
+        {
+            get
+            {
+                return "userId";
             }
         }
 
@@ -44,11 +60,27 @@ namespace WP81Frontend.Helpers
 
         public string RetrieveSettingString(string setting)
         {
-            if (settings.TryGetValue(setting, out settingvalue))
+            try
             {
-                return settingvalue;
+                if (settings.TryGetValue(setting, out settingvalue))
+                {
+                    return settingvalue;
+                }
+            }
+            catch (Exception EX)
+            {
+                Debug.WriteLine(EX.Message);
             }
             return string.Empty;
+        }
+
+        public int RetrieveSettingInt(string setting)
+        {
+            if (settings.TryGetValue(setting, out settingvalue))
+            {
+                return int.Parse(settingvalue);
+            }
+            return 0;
         }
 
         public bool RetrieveSettingBool(string setting)

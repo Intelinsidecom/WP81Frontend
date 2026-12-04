@@ -17,6 +17,10 @@ namespace WP81Frontend.Helpers
             var filter = new HttpBaseProtocolFilter();
             var message = new HttpRequestMessage(HttpMethod.Get, new Uri(url));
             UserSettings U = new UserSettings();
+            if (!String.IsNullOrEmpty(U.RetrieveSettingString(UserSettings.CurrentUserCookie)))
+            {
+                message.Headers.Add("Cookie", ".ROBLOSECURITY=" + U.RetrieveSettingString(UserSettings.CurrentUserCookie));
+            }
             foreach (string header in a.Headers)
             {
                 message.Headers.Accept.TryParseAdd(header);
@@ -25,6 +29,7 @@ namespace WP81Frontend.Helpers
                a.data,
                 Windows.Storage.Streams.UnicodeEncoding.Utf8, "application/json");
             var client = new HttpClient();
+
             var result = await client.GetAsync(new Uri(url));
 
             if (!result.IsSuccessStatusCode)
@@ -47,22 +52,28 @@ namespace WP81Frontend.Helpers
             }
 
             // Get ids from result
+            a.Status = (int)result.StatusCode;
             return (await result.Content.ReadAsStringAsync());
         }
 
-        public async Task<string> SendPOSTRequest(WebRequest a, string url, bool login = false)
+        public async Task<string> SendPOSTRequest(WebRequest a, string url, bool login = false, string ContentType = "application/json")
         {
             var filter = new HttpBaseProtocolFilter();
             UserSettings U = new UserSettings();
             
+            
             var client = new HttpClient(filter);
+            if (!String.IsNullOrEmpty(U.RetrieveSettingString(UserSettings.CurrentUserCookie)))
+            {
+                client.DefaultRequestHeaders.TryAppendWithoutValidation("Cookie", ".ROBLOSECURITY=" + U.RetrieveSettingString(UserSettings.CurrentUserCookie));
+            }
             foreach (string header in a.Headers)
             {
                 client.DefaultRequestHeaders.TryAppendWithoutValidation(header, "");
             }
             var result = await client.PostAsync(new Uri(url), new HttpStringContent(
                a.data,
-                Windows.Storage.Streams.UnicodeEncoding.Utf8, "application/json"));
+                Windows.Storage.Streams.UnicodeEncoding.Utf8, ContentType));
 
             if (!result.IsSuccessStatusCode)
             {
@@ -84,6 +95,7 @@ namespace WP81Frontend.Helpers
             }
 
             // Get ids from result
+            a.Status = (int)result.StatusCode;
             return (await result.Content.ReadAsStringAsync());
         }
     }
@@ -92,6 +104,8 @@ namespace WP81Frontend.Helpers
     {
         public string data = "";
         public string[] Headers = new string[] {"",""};
+        public string cookie = UserSettings.CurrentUserCookie;
+        public int Status;
 
     }
 }

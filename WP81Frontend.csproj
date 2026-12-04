@@ -94,6 +94,7 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\Games.cs" />
     <Compile Include="Helpers\JSONParser.cs" />
     <Compile Include="Helpers\Settings.cs" />
     <Compile Include="Helpers\SoundService.cs" />

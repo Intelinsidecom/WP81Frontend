@@ -28,6 +28,7 @@ namespace WP81Frontend.Views
             Status.Foreground = (SolidColorBrush)Application.Current.Resources["RbxRed1"];
             SelectedDate.ValueChanged += SelectedDate_ValueChanged;
             UsernameBox.TextChanged += ValidateUsername;
+            PasswordBox.PasswordChanged += ValidatePassword;
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
@@ -69,6 +70,7 @@ namespace WP81Frontend.Views
 
         private async void SignUp_Click(object sender, RoutedEventArgs e)
         {
+            S.PlayAudio(Strings.ButtonPressSound);
             HandleLogInError(true);
             try
             {
@@ -86,6 +88,7 @@ namespace WP81Frontend.Views
                     if (!String.IsNullOrEmpty((string)__["userId"]))
                     {
                         U.SaveSetting(UserSettings.LoggedIn, true);
+                        U.SaveSetting(UserSettings.UserID, (string)__["userId"]);
                         UserSettings.TempGuest = false;
                         NavigationService.Navigate(new Uri("/MainPage.xaml", UriKind.Relative));
                     }

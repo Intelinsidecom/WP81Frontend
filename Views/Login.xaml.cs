@@ -36,6 +36,7 @@ namespace WP81Frontend.Views
 
         private async void Button_Click(object sender, RoutedEventArgs e)
         {
+            S.PlayAudio(Strings.ButtonPressSound);
             HandleLogInError(true);
             try
             {
@@ -52,6 +53,7 @@ namespace WP81Frontend.Views
                     if (!String.IsNullOrEmpty((string)__["userId"]))
                     {
                         U.SaveSetting(UserSettings.LoggedIn, true);
+                        U.SaveSetting(UserSettings.UserID, (string)__["userId"]);
                         UserSettings.TempGuest = false;
                         NavigationService.Navigate(new Uri("/MainPage.xaml", UriKind.Relative));
                     }

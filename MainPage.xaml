@@ -74,12 +74,12 @@
                 <ColumnDefinition Width="1.3*">
                 </ColumnDefinition>
             </Grid.ColumnDefinitions>
-            <Image Name="Search" MouseLeftButtonDown="Button_MouseLeftButtonDown" Tap="Search_Tap" LostMouseCapture="Search_LostMouseCapture" MouseLeftButtonUp="Search_MouseLeftButtonUp" Source="/Assets/icon_search_white.png" Height="40" HorizontalAlignment="Left">
+            <Image Visibility="Collapsed" Name="Search" MouseLeftButtonDown="Button_MouseLeftButtonDown" Tap="Search_Tap" LostMouseCapture="Search_LostMouseCapture" MouseLeftButtonUp="Search_MouseLeftButtonUp" Source="/Assets/icon_search_white.png" Height="40" HorizontalAlignment="Left">
                 
             </Image>
-            <Image VerticalAlignment="Center" HorizontalAlignment="Right" Height="40" Width="40" Source="/Assets/icon_ROBUX.png"></Image>
-            <TextBlock Grid.Column="1" FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Center" Name="RobuxCount">
-                            9999999
+            <Image Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Right" Height="40" Width="40" Source="/Assets/icon_ROBUX.png" Name="RobuxImage"></Image>
+            <TextBlock Visibility="Collapsed" Grid.Column="1" FontSize="25" HorizontalAlignment="Left" VerticalAlignment="Center" Name="RobuxCount">
+                            
             </TextBlock>
         </Grid>
 
@@ -99,10 +99,14 @@
                                 <ColumnDefinition Width="150"></ColumnDefinition>
                                 <ColumnDefinition></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <Border Width="150" Grid.Column="0"  CornerRadius="100" Background="Bisque" Height="150">
-                        </Border>
+                            <Border Width="150" Grid.Column="0"  CornerRadius="100" Height="150">
+                                    
+                                    <Border.Background>
+                                        <ImageBrush x:Name="UserImage" ImageSource="Image"></ImageBrush>
+                                    </Border.Background>
+                                </Border>
                         <StackPanel VerticalAlignment="Center" Margin="20,0,0,0" Grid.Column="1">
-                                <TextBlock FontSize="25" Margin="5,0,0,0" MaxHeight="100" VerticalAlignment="Top" TextWrapping="Wrap"> Hello, Intelinsidecomputer</TextBlock>
+                                <TextBlock FontSize="25" Margin="5,0,0,0" MaxHeight="100" VerticalAlignment="Top" TextWrapping="Wrap" Name="UsernameText"> Hello,</TextBlock>
                                 <Grid HorizontalAlignment="Left" VerticalAlignment="Top">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition></ColumnDefinition>
@@ -117,16 +121,7 @@
                         <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="Gray" Visibility="Collapsed" TextAlignment="Center" TextWrapping="Wrap" FontSize="25">Your friends are not online. Play some games and make new friends!</TextBlock>
                         <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">
                             <StackPanel Height="150" Name="Friends" Orientation="Horizontal">
-                                <Grid Margin="15,0,0,0" Width="110">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="5*"></RowDefinition>
-                                        <RowDefinition></RowDefinition>
-                                    </Grid.RowDefinitions>
-                                    <Border CornerRadius="100" Background="Green" Grid.Row="0" Height="105">
-                                        <Border Width="20" Height="20" Name="UserStatus" Background="LightGreen" CornerRadius="100" Margin="75,75,0,0"></Border>
-                                    </Border>
-                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-10,0,0" Grid.Row="1" > NDS</TextBlock>
-                                </Grid>
+                           
                             </StackPanel>
                         </ScrollViewer>
                     </Grid>
@@ -155,7 +150,7 @@
 
                         <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">
 
-                            <StackPanel Name="Featured1" Height="170" Orientation="Horizontal">
+                            <StackPanel Name="Favorited" Height="170" Orientation="Horizontal">
                             </StackPanel>
                         </ScrollViewer>
                         <StackPanel>
@@ -169,7 +164,7 @@
                                             <RowDefinition></RowDefinition>
                                         </Grid.RowDefinitions>
                                         <TextBox Name="FeedTextbox"></TextBox>
-                                        <Button Grid.Row="1" Background="{StaticResource RbxGreen1}"
+                                        <Button Name="UpdateStatus" Click="UpdateStatus_Click" Grid.Row="1" Background="{StaticResource Green}"
                                                 >Share</Button>
                                     </Grid>
                                     <StackPanel VerticalAlignment="Stretch" Name="FeedContent">
@@ -183,7 +178,7 @@
                                             <Border VerticalAlignment="Top" Margin="0,20,0,0" HorizontalAlignment="Right" CornerRadius="100" Background="Aqua" Width="90" Height="90">
                                                     
                                                 </Border>
-                                            <Grid Grid.Column="1">
+                                            <Grid Grid.Column="1" Visibility="Collapsed">
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="3*"></RowDefinition>
                                                     <RowDefinition Height="4*"></RowDefinition>
@@ -191,7 +186,7 @@
                                                 </Grid.RowDefinitions>
                                                 <TextBlock Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="15,0,0,0"> Intelinsidecomputer</TextBlock>
                                                 <TextBlock Grid.Row="1" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="30,0,0,0"> Hello Everyone</TextBlock>
-                                                <!-- too lazy for coding in date -->
+                                                <TextBlock Grid.Row="2" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="15,0,0,0">2027/07/21 </TextBlock>
                                             </Grid>
                                         </Grid>
                                     </StackPanel> 
