@@ -27,6 +27,7 @@ namespace WP81Frontend
         UserSettings US = new UserSettings();
         WebService W = new WebService();
         User U = new User();
+        GamesClass G = new GamesClass();
         private ApplicationBarIconButton settingsButton;
         private ApplicationBarMenuItem LogOutButton;
 
@@ -51,15 +52,8 @@ namespace WP81Frontend
             }
 
 
-
-            // insert games
-            FillUpGameSections(Featured, 9);
-            FillUpGameSections(Popular, 9);
-            FillUpGameSections(TopRated, 9);
-            for (int i = 0; i < 200; i++)
-            {
-                CreateFriendBox(MyFriends);
-            }
+            FetchGames();
+            
 
 
 
@@ -224,6 +218,7 @@ namespace WP81Frontend
             _.Margin = myThickness;
             // used when its clicked
             _.Tag = ID;
+            _.Tap += Game_Click;
 
         }
 
@@ -732,6 +727,81 @@ namespace WP81Frontend
                     Debug.WriteLine(ex.Message);
                 }
             }
+        }
+
+        public async void FetchGames(int MaxRows = 20, int StartRows = 0)
+        {
+            try
+            {
+
+                List<Sort> GameTypes = await G.Sorts();
+                string w = "";
+                Helpers.WebRequest _ = new Helpers.WebRequest();
+                foreach (Sort GameType in GameTypes)
+                {
+                    if (GameType.Name.Contains(Strings.Popular))
+                    {
+                        w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.GameListEndpoint + String.Format("?sortFilter={0}&StartRows={1}&MaxRows={2}&searchAllGames=false&filterByDevice=true", GameType.ID, StartRows, MaxRows));
+                    }
+                    if (GameType.Name.Contains(Strings.Featured))
+                    {
+                        w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.GameListEndpoint + String.Format("?sortFilter={0}&StartRows={1}&MaxRows={2}&searchAllGames=false&filterByDevice=true", GameType.ID, StartRows, MaxRows));
+                    }
+                    if (GameType.Name.Contains(Strings.TopRated))
+                    {
+                        w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.GameListEndpoint + String.Format("?sortFilter={0}&StartRows={1}&MaxRows={2}&searchAllGames=false&filterByDevice=true", GameType.ID, StartRows, MaxRows));
+                    }
+                    
+                    JArray __ = JArray.Parse(w);
+                    List<Game> Games = new List<Game>();
+                    foreach (JToken Game in __.Children())
+                    {
+                        Games.Add(new Game((string)Game["Name"], Strings.WWWBaseUrl + Strings.AssetThumbnailEndpoint + String.Format("?width=300&height=300&assetId={0}&ignorePlaceMediaItems=true", (int)Game["PlaceID"]), (int)Game["PlaceID"]));
+                    }
+
+                    if (_.Status == 200)
+                    {
+                        foreach (Game Game in Games)
+                        {
+                            if (GameType.Name.Contains(Strings.Popular))
+                            {
+                                AddGame(Popular, Game.Url, Game.gameId);
+                            }
+                            if (GameType.Name.Contains(Strings.Featured))
+                            {
+                                AddGame(Featured, Game.Url, Game.gameId);
+                            }
+                            if (GameType.Name.Contains(Strings.TopRated))
+                            {
+                                AddGame(TopRated, Game.Url, Game.gameId);
+                            }
+                            
+                        }
+                    }
+                    else
+                    {
+                        // intruder
+                        //U.LogOutUser();
+                        //NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
+                    }
+                }
+                
+
+
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+            }
+        }
+
+        private void Game_Click(object sender, RoutedEventArgs e)
+        {
+            Border obj;
+            obj = sender as Border;
+            var PlaceID = obj.Tag;
+            S.PlayAudio(Strings.ButtonPressSound);
+            NavigationService.Navigate(new Uri("/Views/GameView.xaml?PlaceID=" + PlaceID, UriKind.Relative));
         }
 
     }

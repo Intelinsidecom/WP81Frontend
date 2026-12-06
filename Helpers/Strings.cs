@@ -300,5 +300,94 @@ namespace WP81Frontend.Helpers
                 return "/home/updatestatus";
             }
         }
+
+        public static string SortsEndpoint
+        {
+            get
+            {
+                return "/games/default-sorts";
+            }
+        }
+
+        public static string GameListEndpoint
+        {
+            get
+            {
+                return "/games/list-json";
+            }
+        }
+
+        public static string AssetThumbnailEndpoint
+        {
+            get
+            {
+                return "/Thumbs/Asset.ashx";
+            }
+        }
+
+        public static string PlaceDetailEndpoint
+        {
+            get
+            {
+                return "/places/api-get-details";
+            }
+        }
+
+        public static string PlaceVoteEndpoint
+        {
+            get
+            {
+                return "/voting/vote";
+            }
+        }
+
+        public static string FavoriteToggleEndpoint
+        {
+            get
+            {
+                return "/favorite/toggle";
+            }
+        }
+
+        public static string ThumbsDownImage
+        {
+            get
+            {
+                return "/Assets/ThumbsDown.png";
+            }
+        }
+
+        public static string ThumbsDownFilledImage
+        {
+            get
+            {
+                return "/Assets/ThumbsDownFilled.png";
+            }
+        }
+
+        public static string ThumbsUpImage
+        {
+            get
+            {
+                return "/Assets/ThumbsUp.png";
+            }
+        }
+
+        public static string ThumbsUpFilledImage
+        {
+            get
+            {
+                return "/Assets/ThumbsUpFilled.png";
+            }
+        }
+
+        public static string ThumbnailsEndpoint
+        {
+            get
+            {
+                return "/thumbnail/place-thumbnails";
+            }
+        }
+
     }
 }

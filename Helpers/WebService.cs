@@ -15,6 +15,8 @@ namespace WP81Frontend.Helpers
         public async Task<string> SendGETRequest(WebRequest a, string url, bool login = false)
         {
             var filter = new HttpBaseProtocolFilter();
+            filter.CacheControl.ReadBehavior = HttpCacheReadBehavior.MostRecent;
+            filter.CacheControl.WriteBehavior = HttpCacheWriteBehavior.NoCache;
             var message = new HttpRequestMessage(HttpMethod.Get, new Uri(url));
             UserSettings U = new UserSettings();
             if (!String.IsNullOrEmpty(U.RetrieveSettingString(UserSettings.CurrentUserCookie)))
@@ -28,7 +30,7 @@ namespace WP81Frontend.Helpers
             message.Content = new HttpStringContent(
                a.data,
                 Windows.Storage.Streams.UnicodeEncoding.Utf8, "application/json");
-            var client = new HttpClient();
+            var client = new HttpClient(filter);
 
             var result = await client.GetAsync(new Uri(url));
 
@@ -59,6 +61,8 @@ namespace WP81Frontend.Helpers
         public async Task<string> SendPOSTRequest(WebRequest a, string url, bool login = false, string ContentType = "application/json")
         {
             var filter = new HttpBaseProtocolFilter();
+            filter.CacheControl.ReadBehavior = HttpCacheReadBehavior.MostRecent;
+            filter.CacheControl.WriteBehavior = HttpCacheWriteBehavior.NoCache;
             UserSettings U = new UserSettings();
             
             

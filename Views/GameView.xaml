@@ -11,7 +11,7 @@
     Foreground="{StaticResource PhoneForegroundBrush}"
     SupportedOrientations="Portrait" Orientation="Portrait"
     mc:Ignorable="d"
-    shell:SystemTray.IsVisible="True">
+    shell:SystemTray.IsVisible="False">
 
     <!--LayoutRoot is the root grid where all page content is placed-->
     <Grid x:Name="LayoutRoot" Background="{StaticResource RbxBlue3}">
@@ -24,7 +24,7 @@
         <StackPanel Height="80" Grid.Row="0" Margin="15,10,0,0" Orientation="Horizontal">
             <Border Margin="0,0,0,0" CornerRadius="100" Width="45" Height="45">
                 <Image ManipulationCompleted="BackImage_ManipulationCompleted" ManipulationStarted="BackImage_ManipulationStarted" Name="BackImage" Height="45" Width="45" MouseLeftButtonDown="Button_MouseLeftButtonDown" Tap="BackImage_Tap" LostMouseCapture="BackImage_LostMouseCapture" MouseLeftButtonUp="BackImage_MouseLeftButtonUp" VerticalAlignment="Center" Source="/Assets/appbtn_back.png">
-                            </Image>
+                </Image>
             </Border>
 
 
@@ -32,26 +32,32 @@
         </StackPanel>
         <ScrollViewer Margin="0,80,0,0" Grid.RowSpan="2">
             <StackPanel Name="Content" Grid.Row="1" Margin="12,12,12,12">
-                <Border Background="Yellow" Margin="20,20,20,10" Height="240">
-                    <Grid Height="45">
-                    <Border Background="#CCCCCC" Height="45" Width="45" CornerRadius="30" HorizontalAlignment="Left" Margin="10,0,0,0">
-                            <Image ManipulationCompleted="BackImage_ManipulationCompleted" ManipulationStarted="BackImage_ManipulationStarted" MouseLeftButtonDown="Button_MouseLeftButtonDown" LostMouseCapture="BackImage_LostMouseCapture" MouseLeftButtonUp="BackImage_MouseLeftButtonUp" Height="45" Width="45" HorizontalAlignment="Left" Source="/Assets/appbtn_back.png">
+                
+                <Grid  Margin="20,20,20,10" Height="240">
+                    <Grid Name="Thumbs">
+                        <Border>
 
-                        </Image>
-                    </Border>
+
+                        </Border>
+                    </Grid>
+                    <Grid Name="Controls" Height="45">
+                        <Border Background="#CCCCCC" Height="45" Width="45" CornerRadius="30" HorizontalAlignment="Left" Margin="10,0,0,0">
+                            <Image Tap="CarouselPrevious_Tap" ManipulationCompleted="BackImage_ManipulationCompleted" ManipulationStarted="BackImage_ManipulationStarted" MouseLeftButtonDown="Button_MouseLeftButtonDown" LostMouseCapture="BackImage_LostMouseCapture" MouseLeftButtonUp="BackImage_MouseLeftButtonUp" Name="CarouselPrevious" Height="45" Width="45" HorizontalAlignment="Left" Source="/Assets/appbtn_back.png">
+
+                            </Image>
+                        </Border>
                         <Border Background="#CCCCCC" Height="45" Width="45" CornerRadius="30" HorizontalAlignment="Right" Margin="0,0,10,0">
-                            <Image  ManipulationCompleted="BackImage_ManipulationCompleted" ManipulationStarted="BackImage_ManipulationStarted" MouseLeftButtonDown="Button_MouseLeftButtonDown" LostMouseCapture="BackImage_LostMouseCapture" MouseLeftButtonUp="BackImage_MouseLeftButtonUp" Name="CarouselForward" Height="45" Width="45" HorizontalAlignment="Right" Source="/Assets/appbtn_forward.png">
+                            <Image Tap="CarouselForward_Tap" ManipulationCompleted="BackImage_ManipulationCompleted" ManipulationStarted="BackImage_ManipulationStarted" MouseLeftButtonDown="Button_MouseLeftButtonDown" LostMouseCapture="BackImage_LostMouseCapture" MouseLeftButtonUp="BackImage_MouseLeftButtonUp" Name="CarouselForward" Height="45" Width="45" HorizontalAlignment="Right" Source="/Assets/appbtn_forward.png">
 
                             </Image>
                         </Border>
                     </Grid>
+                </Grid>
+                <TextBlock Name="GameName" Margin="20,0,0,0" FontSize="30" HorizontalAlignment="Left" Text="" Style="{StaticResource PhoneTextNormalStyle}">
 
-                </Border>
-                <TextBlock Margin="20,0,0,0" FontSize="30" HorizontalAlignment="Left" Text="Game name" Style="{StaticResource PhoneTextNormalStyle}">
-                    
                 </TextBlock>
                 <Button Margin="10,0,10,0" Content="Play" Height="75" BorderThickness="0" Background="{StaticResource RbxGreen1}">
-                    
+
                 </Button>
                 <Grid Margin="20,0,20,0">
                     <Grid.ColumnDefinitions>
@@ -70,14 +76,17 @@
                             <RowDefinition Height="*"></RowDefinition>
                         </Grid.RowDefinitions>
                         <Border Grid.Row="0" CornerRadius="30" Grid.Column="0" Width="50" Height="50">
-                            <Image Source="/Assets/ThumbsUp.png">
-                                
+                            <Image Name="Upvote" Tap="Upvote_Tap"  Source="/Assets/ThumbsUp.png">
+
                             </Image>
                         </Border>
-                        <TextBlock Grid.Row="1" Text="5000000" FontSize="12" HorizontalAlignment="Center" Margin="0,3,0,0">
-                            
+                        <TextBlock Name="Updoots" Grid.Row="1" Text="" FontSize="12" HorizontalAlignment="Center" Margin="0,3,0,0">
+
                         </TextBlock>
                         <Grid Margin="5,0,5,0" Grid.Column="1" Height="18" Name="VoteFrame" VerticalAlignment="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                                 <ColumnDefinition Width="*"></ColumnDefinition>
@@ -85,27 +94,22 @@
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                                 <ColumnDefinition Width="*"></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <Border Margin="1,0,1,0" Grid.Column="0" Background="{StaticResource RbxGreen1}" Height="18">
-                            </Border>
-                            <Border Margin="1,0,1,0" Grid.Column="1" Background="{StaticResource RbxGreen1}" Height="18">
-                            </Border>
-                            <Border Margin="1,0,1,0" Grid.Column="2" Background="{StaticResource RbxGreen1}" Height="18">
-                            </Border>
-                            <Border Margin="1,0,1,0" Grid.Column="3" Background="{StaticResource RbxGreen1}" Height="18">
-                            </Border>
-                            <Border Margin="1,0,1,0" Grid.Column="4" Background="{StaticResource RbxGreen1}" Height="18">
-                            </Border>
+                            <Border Name="A" Margin="1,0,1,0" Grid.Column="0" Background="{StaticResource RbxGreen1}" Height="18"/>
+                            <Border Name="B" Margin="1,0,1,0" Grid.Column="1" Background="{StaticResource RbxGreen1}" Height="18"/>
+                            <Border Name="C" Margin="1,0,1,0" Grid.Column="2" Background="{StaticResource RbxGreen1}" Height="18"/>
+                            <Border Name="D" Margin="1,0,1,0" Grid.Column="3" Background="{StaticResource RbxGreen1}" Height="18"/>
+                            <Border Name="E" Margin="1,0,1,0" Grid.Column="4" Background="{StaticResource RbxGreen1}" Height="18"/>
                         </Grid>
-                        
+
                         <Border CornerRadius="30" Grid.Column="2" Width="50" Height="50">
-                            <Image Source="/Assets/ThumbsDown.png">
+                            <Image Name="Downvote" Tap="Downvote_Tap" Source="/Assets/ThumbsDown.png">
 
                             </Image>
                         </Border>
-                        <TextBlock Grid.Row="1" Grid.Column="2" Text="5000000" FontSize="12" HorizontalAlignment="Center" Margin="0,3,0,0">
+                        <TextBlock Name="Downvotes" Grid.Row="1" Grid.Column="2" Text="" FontSize="12" HorizontalAlignment="Center" Margin="0,3,0,0">
 
                         </TextBlock>
-                        
+
                     </Grid>
                     <!-- I dont know whether to have favorites or use all the space for the rating -->
                     <Grid Grid.Column="2">
@@ -114,7 +118,7 @@
                             <RowDefinition Height="*"></RowDefinition>
                         </Grid.RowDefinitions>
                         <Border Grid.Row="0" Name="FavoriteButton1">
-                            <Image ManipulationCompleted="BackImage_ManipulationCompleted" ManipulationStarted="BackImage_ManipulationStarted" MouseLeftButtonDown="Button_MouseLeftButtonDown" LostMouseCapture="BackImage_LostMouseCapture" MouseLeftButtonUp="BackImage_MouseLeftButtonUp" Name="FavoriteButton" Height="45" Width="45" Source="/Assets/favorite.png">
+                            <Image Tap="FavoriteButton_Tap"  Name="FavoriteButton" Height="45" Width="45" Source="/Assets/favorite.png">
 
                             </Image>
                         </Border>
@@ -124,27 +128,27 @@
                     </Grid>
                 </Grid>
                 <TextBlock Margin="20,0,0,0" FontSize="25" HorizontalAlignment="Left" Text="Description:" Style="{StaticResource PhoneTextNormalStyle}">
-                    </TextBlock>
-                <TextBlock Margin="30,0,0,0" FontSize="20" HorizontalAlignment="Left" Name="Description" TextWrapping="Wrap" Text="A quick fox jumps over a dumb lazy dog" Style="{StaticResource PhoneTextNormalStyle}">
+                </TextBlock>
+                <TextBlock Margin="30,0,0,0" FontSize="20" HorizontalAlignment="Left" Name="Description" TextWrapping="Wrap" Text="A quick smart fox jumps over a dumb lazy dog" Style="{StaticResource PhoneTextNormalStyle}">
                 </TextBlock>
                 <StackPanel Margin="20,25,20,0">
-                    <TextBlock Margin="0,10,0,10" FontSize="22" Text="Playing: ">
+                    <TextBlock Margin="0,10,0,10" FontSize="22" Name="Playing" Text="Playing: ">
                     </TextBlock>
                     <Rectangle Fill="White" Stroke="White" Height="4" StrokeThickness="0">
                     </Rectangle>
-                    <TextBlock Margin="0,10,0,10" FontSize="22" Text="Visits: ">
+                    <TextBlock Margin="0,10,0,10" FontSize="22" Name="Visits" Text="Visits: ">
                     </TextBlock>
                     <Rectangle Fill="White" Stroke="White" Height="4" StrokeThickness="0">
                     </Rectangle>
-                    <TextBlock Margin="0,10,0,10" FontSize="22" Text="Max Player Size: ">
+                    <TextBlock Margin="0,10,0,10" FontSize="22" Name="MaxPlayers" Text="Max Player Size: ">
                     </TextBlock>
                     <Rectangle Fill="White" Stroke="White" Height="4" StrokeThickness="0">
                     </Rectangle>
-                    <TextBlock Margin="0,10,0,10" FontSize="22" Text="Created: ">
+                    <TextBlock Margin="0,10,0,10" FontSize="22" Name="Created" Text="Created: ">
                     </TextBlock>
                     <Rectangle Fill="White" Stroke="White" Height="4" StrokeThickness="0">
                     </Rectangle>
-                    <TextBlock Margin="0,10,0,10" FontSize="22" Text="Updated: ">
+                    <TextBlock Margin="0,10,0,10" FontSize="22" Name="Updated" Text="Updated: ">
                     </TextBlock>
                 </StackPanel>
                 <Grid Margin="20,25,20,0">
