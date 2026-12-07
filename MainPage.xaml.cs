@@ -49,6 +49,7 @@ namespace WP81Frontend
                 FetchRecentlyPLayed();
                 FetchFavorited();
                 FetchFeed();
+                SetAvatar();
             }
 
 
@@ -802,6 +803,13 @@ namespace WP81Frontend
             var PlaceID = obj.Tag;
             S.PlayAudio(Strings.ButtonPressSound);
             NavigationService.Navigate(new Uri("/Views/GameView.xaml?PlaceID=" + PlaceID, UriKind.Relative));
+        }
+
+        public async void SetAvatar()
+        {
+            Username.Text = US.RetrieveSettingString(UserSettings.CurrentUsername);
+            ImageSource __ = new BitmapImage(new Uri(Strings.WWWBaseUrl + Strings.AvatarEndpoint + String.Format("?width=324&height=576&userId={0}&ignorePlaceMediaItems=true", US.RetrieveSettingString(UserSettings.UserID))));
+            AvatarImage.Source = __;
         }
 
     }

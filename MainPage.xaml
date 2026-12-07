@@ -252,7 +252,7 @@
                 <!--Double wide Pivot with large image placeholders-->
                 
                 <StackPanel>
-                    <TextBlock Text="Intelinsidecomputer" FontSize="40" Margin="20,0,0,0"></TextBlock>
+                    <TextBlock Name="Username" Text="Intelinsidecomputer" FontSize="40" Margin="20,0,0,0"></TextBlock>
                     <Grid>
                         <Image VerticalAlignment="Center" Name="CharacterGlowBase" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5" Source="/Assets/CharacterGlowBase.png">
                             <Image.RenderTransform>
@@ -267,7 +267,7 @@
                         Storyboard.TargetName="GlowBase"
                         Storyboard.TargetProperty="Rotation"
                         From="0" To="360" 
-                        Duration="0:0:32" />
+                        Duration="0:6:02" />
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </EventTrigger>
@@ -292,7 +292,7 @@
                                 </EventTrigger>
                             </Image.Triggers>
                         </Image>
-                        <Image Source="http://www.freblx.com/download.png"></Image>
+                        <Image Name="AvatarImage" Height="500"></Image>
                     </Grid>
                 </StackPanel>
             </phone:PivotItem>

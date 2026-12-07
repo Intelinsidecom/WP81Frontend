@@ -218,6 +218,8 @@
     <Content Include="Assets\appbtn_forward_hold.png" />
     <Content Include="Assets\CharacterGlowBase.png" />
     <Content Include="Assets\CharacterGlowTop.png" />
+    <Content Include="Assets\DownvoteAlt.png" />
+    <Content Include="Assets\DownvoteFilledAlt.png" />
     <Content Include="Assets\favorite.png" />
     <Content Include="Assets\favorited.png" />
     <Content Include="Assets\ic-add-down.png" />
@@ -229,6 +231,8 @@
     <Content Include="Assets\ThumbsDownFilled.png" />
     <Content Include="Assets\ThumbsUp.png" />
     <Content Include="Assets\ThumbsUpFilled.png" />
+    <Content Include="Assets\UpvoteAlt.png" />
+    <Content Include="Assets\UpvoteFilledAlt.png" />
     <Content Include="README_FIRST.txt" />
     <Content Include="Toolkit.Content\ApplicationBar.Add.png" />
     <Content Include="Toolkit.Content\ApplicationBar.Cancel.png" />

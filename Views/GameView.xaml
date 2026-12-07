@@ -56,7 +56,7 @@
                 <TextBlock Name="GameName" Margin="20,0,0,0" FontSize="30" HorizontalAlignment="Left" Text="" Style="{StaticResource PhoneTextNormalStyle}">
 
                 </TextBlock>
-                <Button Margin="10,0,10,0" Content="Play" Height="75" BorderThickness="0" Background="{StaticResource RbxGreen1}">
+                <Button Margin="10,0,10,0" Content="Play" Height="75" Background="{StaticResource RbxGreen1}">
 
                 </Button>
                 <Grid Margin="20,0,20,0">
