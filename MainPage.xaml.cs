@@ -15,6 +15,7 @@ using System.Windows.Threading;
 using System.Diagnostics;
 using Newtonsoft.Json.Linq;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace WP81Frontend
 {
@@ -50,6 +51,8 @@ namespace WP81Frontend
                 FetchFavorited();
                 FetchFeed();
                 SetAvatar();
+                FetchFriendsTab();
+                FetchFriendRequests();
             }
 
 
@@ -455,7 +458,7 @@ namespace WP81Frontend
             bs.Source = imgSource;
         }
 
-        public void CreateFriendBox(StackPanel stack)
+        public void CreateFriendBox(StackPanel stack, string Username, string Uri)
         {
             Grid _ = new Grid();
             stack.Children.Add(_);
@@ -470,26 +473,28 @@ namespace WP81Frontend
             _.ColumnDefinitions.Add(Column3);
             Border __ = new Border();
             __.Height = 115;
-            __.Background = (Brush)Application.Current.Resources["RbxGreen1"];
+            ImageBrush ___1 = new ImageBrush();
+            ___1.ImageSource = new BitmapImage(new Uri(Uri));
+            __.Background = ___1;
             __.CornerRadius = new CornerRadius(100);
             __.Width = 115;
             _.Children.Add(__);
             TextBlock ___ = new TextBlock();
-            ___.Text = "Intel";
+            ___.Text = Username;
             ___.Margin = new Thickness(20, 10, 0, 0);
             ___.FontSize = 30;
             ___.TextWrapping = TextWrapping.Wrap;
             _.Children.Add(___);
             ___.SetValue(Grid.ColumnProperty, 1);
-            Image ____ = new Image();
-            ____.MouseLeftButtonDown += AddFriend_MouseLeftButtonDown;
-            ____.LostMouseCapture += AddFriend_LostMouseCapture;
-            ____.MouseLeftButtonUp += AddFriend_LostMouseCapture;
-            _.Children.Add(____);
-            ____.SetValue(Grid.ColumnProperty, 2);
-            ____.Height = 50;
+            //Image ____ = new Image();
+            //____.MouseLeftButtonDown += AddFriend_MouseLeftButtonDown;
+            //____.LostMouseCapture += AddFriend_LostMouseCapture;
+            //____.MouseLeftButtonUp += AddFriend_LostMouseCapture;
+            //_.Children.Add(____);
+            //____.SetValue(Grid.ColumnProperty, 2);
+            //____.Height = 50;
 
-            ____.Source = imgSource;
+            //____.Source = imgSource;
 
         }
 
@@ -812,5 +817,194 @@ namespace WP81Frontend
             AvatarImage.Source = __;
         }
 
+        public async void FetchFriendsTab()
+        {
+            try
+            {
+                Helpers.WebRequest _ = new Helpers.WebRequest();
+                string w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.FriendsEndpoint + String.Format("?userId={0}&currentPage=0&pageSize=10000&friendsType=1", US.RetrieveSettingString(UserSettings.UserID)));
+                JObject __ = JSONParser.StringToJson(w);
+                List<Friend> Friends = new List<Friend>();
+                
+
+                if (_.Status == 200)
+                {
+                    
+                    foreach (JToken Friend in __["Friends"].Children())
+                    {
+                        Friends.Add(new Friend((string)Friend["Username"], (int)Friend["UserId"], (string)Friend["AvatarUri"], (string)Friend["OnlineStatus"]["AlternateText"]));
+                    }
+                    FriendsPivot1.Header = String.Format("friends ({0})", Friends.Count);
+                    MyFriends.Children.Clear();
+                    foreach (Friend Friend in Friends)
+                    {
+                        CreateFriendBox(MyFriends, Friend.Username, Friend.AvatarUri);
+                    }
+                    // it seems it doesnt execute code after the if??
+                    w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.WebsiteFriendsEndpoint + String.Format("?currentPage=0&friendsType=Following&imgHeight=100&imgWidth=100&pageSize=10000&userId={0}", US.RetrieveSettingString(UserSettings.UserID)));
+                    __ = JSONParser.StringToJson(w);
+                    Friends = new List<Friend>();
+                    if (_.Status == 200)
+                    {
+                        foreach (JToken Friend in __["Friends"].Children())
+                        {
+                            Friends.Add(new Friend((string)Friend["Username"], (int)Friend["UserId"], (string)Friend["Thumbnail"]["Url"]));
+                        }
+                        Following.Header = String.Format("following ({0})", __["TotalFriends"]);
+                        FollowingStack.Children.Clear();
+
+                        foreach (Friend Friend in Friends)
+                        {
+                            CreateFriendBox(FollowingStack, Friend.Username, Friend.AvatarUri);
+                        }
+                        w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.WebsiteFriendsEndpoint + String.Format("?currentPage=0&friendsType=Followers&imgHeight=100&imgWidth=100&pageSize=10000&userId={0}", US.RetrieveSettingString(UserSettings.UserID)));
+                        __ = JSONParser.StringToJson(w);
+                        Friends = new List<Friend>();
+                        if (_.Status == 200)
+                        {
+                            foreach (JToken Friend in __["Friends"].Children())
+                            {
+                                Friends.Add(new Friend((string)Friend["Username"], (int)Friend["UserId"], (string)Friend["Thumbnail"]["Url"]));
+                            }
+                            Followers.Header = String.Format("followers ({0})", __["TotalFriends"]);
+                            FollowersStack.Children.Clear();
+                            foreach (Friend Friend in Friends)
+                            {
+                                CreateFriendBox(FollowersStack, Friend.Username, Friend.AvatarUri);
+                            }
+                        }
+                    }
+                }
+                
+
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex.Message);
+            }
+        }
+
+        public async void FetchFriendRequests()
+        {
+            
+            Helpers.WebRequest _ = new Helpers.WebRequest();
+            string w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.WebsiteFriendsEndpoint + String.Format("?currentPage=0&friendsType=FriendRequests&imgHeight=100&imgWidth=100&pageSize=10000&userId={0}", US.RetrieveSettingString(UserSettings.UserID)));
+            JObject __ = JSONParser.StringToJson(w);
+            List<Friend> Friends = new List<Friend>();
+            if (_.Status == 200)
+            {
+                foreach (JToken Friend in __["Friends"].Children())
+                {
+                    Friends.Add(new Friend((string)Friend["Username"], (int)Friend["UserId"], (string)Friend["Thumbnail"]["Url"]));
+                }
+                Requests.Header = String.Format("requests ({0})", __["TotalFriends"]);
+                RequestsStack.Children.Clear();
+                foreach (Friend Friend in Friends)
+                {
+                    AddRequest(RequestsStack, Friend.Username, Friend.AvatarUri, Friend.UserId);
+                }
+            }
+        }
+
+        public void AddRequest(StackPanel stack, string Username, string Uri, int id)
+        {
+            Grid Main = new Grid();
+            Grid _ = new Grid();
+            Main.Height = 190;
+            stack.Children.Add(Main);
+            Main.Children.Add(_);
+            ColumnDefinition C1 = new ColumnDefinition();
+            ColumnDefinition C2 = new ColumnDefinition();
+            ColumnDefinition C3 = new ColumnDefinition();
+            C2.Width = new GridLength(1.5, GridUnitType.Star);
+            C3.Width = new GridLength(0.5, GridUnitType.Star);
+            _.ColumnDefinitions.Add(C1);
+            _.ColumnDefinitions.Add(C2);
+            _.ColumnDefinitions.Add(C3);
+            Border __ = new Border();
+            _.Children.Add(__);
+            __.Height = 115;
+            ImageBrush ___1 = new ImageBrush();
+            ___1.ImageSource = new BitmapImage(new Uri(Uri));
+            __.Background = ___1;
+            __.CornerRadius = new CornerRadius(100);
+            __.Width = 115;
+            TextBlock ___ = new TextBlock();
+            _.Children.Add(___);
+            ___.Text = Username;
+            ___.Margin = new Thickness(20, 10, 0, 0);
+            ___.FontSize = 30;
+            ___.TextWrapping = TextWrapping.Wrap;
+            ___.SetValue(Grid.ColumnProperty, 1);
+            Grid ____ = new Grid();
+            Main.Children.Add(____);
+            RowDefinition R1 = new RowDefinition();
+            RowDefinition R2 = new RowDefinition();
+            R1.Height = new GridLength(2, GridUnitType.Star);
+            Main.RowDefinitions.Add(R1);
+            Main.RowDefinitions.Add(R2);
+            ____.SetValue(Grid.RowProperty, 1);
+            ColumnDefinition C4 = new ColumnDefinition();
+            ColumnDefinition C5 = new ColumnDefinition();
+            ____.ColumnDefinitions.Add(C4);
+            ____.ColumnDefinitions.Add(C5);
+            Button B1 = new Button();
+            ____.Children.Add(B1);
+            B1.Padding = new Thickness(0, -5, 0, 0);
+            B1.Content = "Accept";
+            B1.Tag = id;
+            B1.Click += Accept_Click;
+            Button B2 = new Button();
+            ____.Children.Add(B2);
+            B2.Padding = new Thickness(0, -5, 0, 0);
+            B2.Content = "Decline";
+            B2.Tag = id;
+            B2.Click += Decline_Click;
+            B2.SetValue(Grid.ColumnProperty, 1);
+
+
+        }
+
+        private async void Accept_Click(object sender, RoutedEventArgs e)
+        {
+            Button bs = (Button)sender;
+            bs = sender as Button;
+            Helpers.WebRequest _ = new Helpers.WebRequest();
+            AcceptFriendRequestData data = new AcceptFriendRequestData
+            {
+                targetUserID = bs.Tag.ToString(),
+                invitationID = 1
+            };
+            //causes  System.TypeAccessException
+            //var json = JsonConvert.SerializeObject(data);
+            string json = "{\"targetUserID\":\"" + bs.Tag.ToString() + "\",\"invitationID\":1}";
+            _.data = json;
+            string w = await W.SendPOSTRequest(_, Strings.WWWBaseUrl + Strings.AcceptFriendRequestEndpoint);
+            if (_.Status == 200)
+            {
+                FetchFriendRequests();
+            }
+        }
+
+        private async void Decline_Click(object sender, RoutedEventArgs e)
+        {
+            Button bs = (Button)sender;
+            bs = sender as Button;
+            Helpers.WebRequest _ = new Helpers.WebRequest();
+            AcceptFriendRequestData data = new AcceptFriendRequestData
+            {
+                targetUserID = bs.Tag.ToString(),
+                invitationID = 1
+            };
+            //causes  System.TypeAccessException
+            //var json = JsonConvert.SerializeObject(data);
+            string json = "{\"targetUserID\":\"" + bs.Tag.ToString() + "\",\"invitationID\":1}";
+            _.data = json;
+            string w = await W.SendPOSTRequest(_, Strings.WWWBaseUrl + Strings.DeclineFriendRequestEndpoint);
+            if (_.Status == 200)
+            {
+                FetchFriendRequests();
+            }
+        }
     }
 }

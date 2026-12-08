@@ -6,6 +6,12 @@ using System.Threading.Tasks;
 
 namespace WP81Frontend.Helpers
 {
+    public class AcceptFriendRequestData
+    {
+        public string targetUserID { get; set; }
+        public int invitationID { get; set; }
+    }
+
     public class Feed
     {
         public string Username = "";

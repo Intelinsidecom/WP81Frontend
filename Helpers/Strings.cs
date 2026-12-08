@@ -389,6 +389,30 @@ namespace WP81Frontend.Helpers
             }
         }
 
+        public static string WebsiteFriendsEndpoint
+        {
+            get
+            {
+                return "/users/friends/list-json";
+            }
+        }
+
+        public static string AcceptFriendRequestEndpoint
+        {
+            get
+            {
+                return "/api/friends/acceptfriendrequest";
+            }
+        }
+
+        public static string DeclineFriendRequestEndpoint
+        {
+            get
+            {
+                return "/api/friends/declinefriendrequest";
+            }
+        }
+
 
     }
 }
