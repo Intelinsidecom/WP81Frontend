@@ -24,12 +24,21 @@
         </Grid.RowDefinitions>
         
         <!--TitlePanel contains the name of the application and page title-->
+        
         <StackPanel Grid.Row="0" Margin="12,0,12,0">
+            <StackPanel Height="70" Grid.Row="0" Margin="15,10,0,0" Orientation="Horizontal">
+                <Border Margin="0,0,0,0" CornerRadius="100" Width="45" Height="45">
+                    <Image ManipulationCompleted="BackImage_ManipulationCompleted" ManipulationStarted="BackImage_ManipulationStarted" Name="BackImage" Height="45" Width="45" MouseLeftButtonDown="Button_MouseLeftButtonDown" Tap="BackImage_Tap" LostMouseCapture="BackImage_LostMouseCapture" MouseLeftButtonUp="BackImage_MouseLeftButtonUp" VerticalAlignment="Center" Source="/Assets/appbtn_back.png">
+                    </Image>
+                </Border>
 
+
+                <TextBlock Text=" - Back" VerticalAlignment="Center" Margin="0,-6,0,0" FontSize="45" Style="{StaticResource PhoneTextNormalStyle}"/>
+            </StackPanel>
             <TextBlock TextWrapping="Wrap" FontStretch="Condensed" Name="TopText" Text="GAMES" Margin="9,-7,0,0" Style="{StaticResource PhoneTextTitle1Style}"/>
 
         </StackPanel>
-        <ScrollViewer Name="GamesView" ManipulationCompleted="Games_ManipulationCompleted" Grid.Row="1">
+        <ScrollViewer LayoutUpdated="GamesView_LayoutUpdated" Name="GamesView" Grid.Row="1">
             <StackPanel Name="Content" Margin="12,12,12,12">
 
             </StackPanel>

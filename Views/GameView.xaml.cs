@@ -707,9 +707,9 @@ namespace WP81Frontend.Views
                         AddThumbnail((string)Thumbnail["Url"]);
 
                     }
-                    if (Thumbs.Children.Count == 2)
+                    if (Thumbs.Children.Count > 2)
                     {
-                        Controls.Visibility = Visibility.Collapsed;
+                        Controls.Visibility = Visibility.Visible;
                     }
                 }
                 else

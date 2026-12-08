@@ -413,6 +413,21 @@ namespace WP81Frontend.Helpers
             }
         }
 
+        public static string RecentlyPlayed
+        {
+            get
+            {
+                return "Recently Played";
+            }
+        }
+
+        public static string FavoriteGames
+        {
+            get
+            {
+                return "Favorited";
+            }
+        }
 
     }
 }

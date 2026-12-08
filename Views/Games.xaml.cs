@@ -37,7 +37,6 @@ namespace WP81Frontend.Views
                 type = NavigationContext.QueryString["Type"];
                 StartRow = 0;
             }
-            Debug.WriteLine(type);
             TopText.Text = type + " Games";
             int textcount = TopText.Text.Length;
             double baseFontSize = 800;
@@ -49,9 +48,69 @@ namespace WP81Frontend.Views
 
         public async void FetchGames(int MaxRows = 20, int StartRows = 0)
         {
+            Helpers.WebRequest _1 = new Helpers.WebRequest();
             try
             {
+                if (type == Strings.RecentlyPlayed || type == Strings.FavoriteGames)
+                {
+                    string w1 = "";
+                    if (type == Strings.RecentlyPlayed)
+                    {
+                        w1 = await W.SendGETRequest(_1, Strings.WWWBaseUrl + Strings.RecentlyVisitedEndpoint);
+                        JObject __ = JSONParser.StringToJson(w1);
+                        List<Game> Games = new List<Game>();
+                        foreach (JToken Game in __["Data"]["GameDisplayModels"].Children())
+                        {
+                            string gameUrl = (string)Game["GameDetailReferralUrl"];
+                            int id = int.Parse(gameUrl.Split('/').Last());
+                            Games.Add(new Game((string)Game["Name"], (string)Game["Thumbnail"]["Url"], id));
+                        }
 
+                        if (_1.Status == 200)
+                        {
+                            Content.Children.Clear();
+                            foreach (Game Game in Games)
+                            {
+                                AddGame(Game.Url, Game.gameId);
+                            }
+                        }
+                        else
+                        {
+                            // intruder
+                            //U.LogOutUser();
+                            //NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
+                        }
+                    }
+                    if (type == Strings.FavoriteGames)
+                    {
+                        w1 = await W.SendGETRequest(_1, Strings.WWWBaseUrl + Strings.FavoriteGamesEndpoint);
+                        JObject __ = JSONParser.StringToJson(w1);
+                        List<Game> Games = new List<Game>();
+                        foreach (JToken Game in __["Data"]["GameDisplayModels"].Children())
+                        {
+                            string gameUrl = (string)Game["GameDetailReferralUrl"];
+                            int id = int.Parse(gameUrl.Split('/').Last());
+                            Games.Add(new Game((string)Game["Name"], (string)Game["Thumbnail"]["Url"], id));
+                        }
+
+                        if (_1.Status == 200)
+                        {
+                            Content.Children.Clear();
+                            foreach (Game Game in Games)
+                            {
+                                AddGame(Game.Url, Game.gameId);
+                            }
+                        }
+                        else
+                        {
+                            // intruder
+                            //U.LogOutUser();
+                            //NavigationService.Navigate(new Uri("/Views/LandingPage.xaml", UriKind.Relative));
+                        }
+                    }
+                    return;
+
+                }
                 List<Sort> GameTypes = await G.Sorts();
                 string w = "";
                 Helpers.WebRequest _ = new Helpers.WebRequest();
@@ -115,8 +174,10 @@ namespace WP81Frontend.Views
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            Button bs = (Button)sender;
+            bs = sender as Button;
             S.PlayAudio(Strings.ButtonPressSound);
-            NavigationService.Navigate(new Uri("/Views/GameView.xaml", UriKind.Relative));
+            NavigationService.Navigate(new Uri("/Views/GameView.xaml?PlaceID=" + bs.Tag, UriKind.Relative));
         }
 
         public void PopulateBoxes(int count)
@@ -258,18 +319,80 @@ namespace WP81Frontend.Views
             }
             }
 
-        private void Games_ManipulationCompleted(object sender, System.Windows.Input.ManipulationCompletedEventArgs e)
+        private void GamesView_LayoutUpdated(object sender, EventArgs e)
         {
-            ScrollViewer sv = sender as ScrollViewer;
+            ScrollViewer sv = (ScrollViewer)GamesView;
+            sv = GamesView as ScrollViewer;
 
-            if (sv != null)
+            if (sv == null)
+                return;
+
+            if (sv.ScrollableHeight > 0 &&
+                sv.VerticalOffset >= sv.ScrollableHeight - 50)
             {
-                if (sv.VerticalOffset >= sv.ScrollableHeight - 10)
-                {
-                    StartRow = StartRow + 20;
-                    FetchGames();
-                }
+
+                StartRow += 20;
+                FetchGames(0, StartRow);
             }
         }
+
+        private void Button_MouseLeftButtonDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+                Uri uri = new Uri(Strings.BackImageHold, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+
+        }
+
+        private void BackImage_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+                Uri uri = new Uri(Strings.BackImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            
+
+        }
+
+        private void BackImage_Tap(object sender, System.Windows.Input.GestureEventArgs e)
+        {
+            if (NavigationService.CanGoBack)
+                S.PlayAudio(Strings.ButtonPressSound);
+            NavigationService.GoBack();
+
+        }
+
+        private void BackImage_LostMouseCapture(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+                Uri uri = new Uri(Strings.BackImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            
+        }
+
+        private void BackImage_ManipulationStarted(object sender, System.Windows.Input.ManipulationStartedEventArgs e)
+        {
+                Uri uri = new Uri(Strings.BackImageHold, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+            
+        }
+
+        private void BackImage_ManipulationCompleted(object sender, System.Windows.Input.ManipulationCompletedEventArgs e)
+        {
+                Uri uri = new Uri(Strings.BackImage, UriKind.Relative);
+                ImageSource imgSource = new BitmapImage(uri);
+                Image bs = (Image)sender;
+                bs = sender as Image;
+                bs.Source = imgSource;
+        }
+
     }
 }

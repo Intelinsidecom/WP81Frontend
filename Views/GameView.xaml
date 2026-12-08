@@ -40,7 +40,7 @@
 
                         </Border>
                     </Grid>
-                    <Grid Name="Controls" Height="45">
+                    <Grid Visibility="Collapsed" Name="Controls" Height="45">
                         <Border Background="#CCCCCC" Height="45" Width="45" CornerRadius="30" HorizontalAlignment="Left" Margin="10,0,0,0">
                             <Image Tap="CarouselPrevious_Tap" ManipulationCompleted="BackImage_ManipulationCompleted" ManipulationStarted="BackImage_ManipulationStarted" MouseLeftButtonDown="Button_MouseLeftButtonDown" LostMouseCapture="BackImage_LostMouseCapture" MouseLeftButtonUp="BackImage_MouseLeftButtonUp" Name="CarouselPrevious" Height="45" Width="45" HorizontalAlignment="Left" Source="/Assets/appbtn_back.png">
 
@@ -134,19 +134,19 @@
                 <StackPanel Margin="20,25,20,0">
                     <TextBlock Margin="0,10,0,10" FontSize="22" Name="Playing" Text="Playing: ">
                     </TextBlock>
-                    <Rectangle Fill="White" Stroke="White" Height="4" StrokeThickness="0">
+                    <Rectangle Fill="White" Stroke="White" Height="3" StrokeThickness="0">
                     </Rectangle>
                     <TextBlock Margin="0,10,0,10" FontSize="22" Name="Visits" Text="Visits: ">
                     </TextBlock>
-                    <Rectangle Fill="White" Stroke="White" Height="4" StrokeThickness="0">
+                    <Rectangle Fill="White" Stroke="White" Height="3" StrokeThickness="0">
                     </Rectangle>
                     <TextBlock Margin="0,10,0,10" FontSize="22" Name="MaxPlayers" Text="Max Player Size: ">
                     </TextBlock>
-                    <Rectangle Fill="White" Stroke="White" Height="4" StrokeThickness="0">
+                    <Rectangle Fill="White" Stroke="White" Height="3" StrokeThickness="0">
                     </Rectangle>
                     <TextBlock Margin="0,10,0,10" FontSize="22" Name="Created" Text="Created: ">
                     </TextBlock>
-                    <Rectangle Fill="White" Stroke="White" Height="4" StrokeThickness="0">
+                    <Rectangle Fill="White" Stroke="White" Height="3" StrokeThickness="0">
                     </Rectangle>
                     <TextBlock Margin="0,10,0,10" FontSize="22" Name="Updated" Text="Updated: ">
                     </TextBlock>

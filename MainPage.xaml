@@ -131,7 +131,7 @@
                                 <ColumnDefinition></ColumnDefinition>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" VerticalAlignment="Top" Tag="Featured" Text="Recently Played" FontSize="45"></TextBlock>
-                            <Button Tag="RecentlyPlayed" Click="Button_Click" Grid.Column="1" Width="100" Height="60" HorizontalAlignment="Right" Background="Gray" Margin="0,5,0,0" Content="..." Padding="0,-25,0, 0"  FontSize="40"></Button>
+                            <Button Tag="Recently Played" Click="Button_Click" Grid.Column="1" Width="100" Height="60" HorizontalAlignment="Right" Background="Gray" Margin="0,5,0,0" Content="..." Padding="0,-25,0, 0"  FontSize="40"></Button>
                         </Grid>
 
                         <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">
@@ -144,8 +144,8 @@
                                 <ColumnDefinition></ColumnDefinition>
                                 <ColumnDefinition></ColumnDefinition>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" VerticalAlignment="Top" Tag="Featured" Text="Featured" FontSize="45"></TextBlock>
-                            <Button Tag="Featured" Click="Button_Click" Grid.Column="1" Width="100" Height="60" HorizontalAlignment="Right" Background="Gray" Margin="0,5,0,0" Content="..." Padding="0,-25,0, 0"  FontSize="40"></Button>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Top" Tag="Favorited" Text="Favorited" FontSize="45"></TextBlock>
+                            <Button Tag="Favorited" Click="Button_Click" Grid.Column="1" Width="100" Height="60" HorizontalAlignment="Right" Background="Gray" Margin="0,5,0,0" Content="..." Padding="0,-25,0, 0"  FontSize="40"></Button>
                         </Grid>
 
                         <ScrollViewer VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Auto" VerticalAlignment="Top">

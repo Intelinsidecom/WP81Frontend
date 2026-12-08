@@ -23,7 +23,6 @@ namespace WP81Frontend
     {
         static Uri uri = new Uri(Strings.AddFriend, UriKind.Relative);
         ImageSource imgSource = new BitmapImage(uri);
-        int _angle = 0;
         SoundService S = new SoundService();
         UserSettings US = new UserSettings();
         WebService W = new WebService();
@@ -612,7 +611,7 @@ namespace WP81Frontend
             }
         }
 
-        public async Task FetchFeed()
+        public async void FetchFeed()
         {
             try
             {
@@ -822,7 +821,7 @@ namespace WP81Frontend
             NavigationService.Navigate(new Uri("/Views/GameView.xaml?PlaceID=" + PlaceID, UriKind.Relative));
         }
 
-        public async void SetAvatar()
+        public void SetAvatar()
         {
             Username.Text = US.RetrieveSettingString(UserSettings.CurrentUsername);
             ImageSource __ = new BitmapImage(new Uri(Strings.WWWBaseUrl + Strings.AvatarEndpoint + String.Format("?width=324&height=576&userId={0}&ignorePlaceMediaItems=true", US.RetrieveSettingString(UserSettings.UserID))));
