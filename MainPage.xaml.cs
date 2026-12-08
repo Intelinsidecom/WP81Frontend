@@ -745,7 +745,9 @@ namespace WP81Frontend
         {
             try
             {
-
+                Popular.Children.Clear();
+                Featured.Children.Clear();
+                TopRated.Children.Clear();
                 List<Sort> GameTypes = await G.Sorts();
                 string w = "";
                 Helpers.WebRequest _ = new Helpers.WebRequest();
@@ -773,19 +775,20 @@ namespace WP81Frontend
 
                     if (_.Status == 200)
                     {
+                        
                         foreach (Game Game in Games)
                         {
-                            Popular.Children.Clear();
+                            
                             if (GameType.Name.Contains(Strings.Popular))
                             {
                                 AddGame(Popular, Game.Url, Game.gameId);
                             }
-                            Featured.Children.Clear();
+                            
                             if (GameType.Name.Contains(Strings.Featured))
                             {
                                 AddGame(Featured, Game.Url, Game.gameId);
                             }
-                            TopRated.Children.Clear();
+                            
                             if (GameType.Name.Contains(Strings.TopRated))
                             {
                                 AddGame(TopRated, Game.Url, Game.gameId);

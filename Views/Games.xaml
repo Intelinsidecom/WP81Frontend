@@ -29,7 +29,7 @@
             <TextBlock TextWrapping="Wrap" FontStretch="Condensed" Name="TopText" Text="GAMES" Margin="9,-7,0,0" Style="{StaticResource PhoneTextTitle1Style}"/>
 
         </StackPanel>
-        <ScrollViewer Grid.Row="1">
+        <ScrollViewer Name="GamesView" ManipulationCompleted="Games_ManipulationCompleted" Grid.Row="1">
             <StackPanel Name="Content" Margin="12,12,12,12">
 
             </StackPanel>
