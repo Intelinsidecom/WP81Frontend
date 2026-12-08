@@ -258,6 +258,7 @@ namespace WP81Frontend
         {
             TextBlock obj;
             Grid obj1;
+            S.PlayAudio(Strings.ButtonPressSound);
             if (sender.GetType() == typeof(TextBlock))
             {
                 obj = sender as TextBlock;
@@ -275,6 +276,7 @@ namespace WP81Frontend
             Button obj;
             obj = sender as Button;
             var type = obj.Tag;
+            S.PlayAudio(Strings.ButtonPressSound);
             NavigationService.Navigate(new Uri("/Views/Games.xaml?Type=" + obj.Tag, UriKind.Relative));
         }
 
@@ -513,6 +515,7 @@ namespace WP81Frontend
 
                 if (_.Status == 200)
                 {
+                    this.Friends.Children.Clear();
                     foreach (Friend Friend in Friends)
                     {
                         AddAFriend(Friend.Username, Friend.AvatarUri, Friend.AlternateText);
@@ -550,6 +553,7 @@ namespace WP81Frontend
 
                 if (_.Status == 200)
                 {
+                    RecentlyPlayed.Children.Clear();
                     foreach (Game Game in Games)
                     {
                         AddGame(RecentlyPlayed, Game.Url, Game.gameId);
@@ -587,6 +591,7 @@ namespace WP81Frontend
 
                 if (_.Status == 200)
                 {
+                    Favorited.Children.Clear();
                     foreach (Game Game in Games)
                     {
                         AddGame(Favorited, Game.Url, Game.gameId);
@@ -611,7 +616,7 @@ namespace WP81Frontend
         {
             try
             {
-                FeedContent.Children.Clear();
+                
                 Helpers.WebRequest _ = new Helpers.WebRequest();
                 string w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.MyFeedEndpoint);
                 JObject __ = JSONParser.StringToJson(w);
@@ -624,6 +629,7 @@ namespace WP81Frontend
 
                 if (_.Status == 200)
                 {
+                    FeedContent.Children.Clear();
                     foreach (Feed Entry in Entries)
                     {
                         AddFeed(Entry.Username, Entry.AvatarUri, Entry.Message, Entry.Created);
@@ -769,14 +775,17 @@ namespace WP81Frontend
                     {
                         foreach (Game Game in Games)
                         {
+                            Popular.Children.Clear();
                             if (GameType.Name.Contains(Strings.Popular))
                             {
                                 AddGame(Popular, Game.Url, Game.gameId);
                             }
+                            Featured.Children.Clear();
                             if (GameType.Name.Contains(Strings.Featured))
                             {
                                 AddGame(Featured, Game.Url, Game.gameId);
                             }
+                            TopRated.Children.Clear();
                             if (GameType.Name.Contains(Strings.TopRated))
                             {
                                 AddGame(TopRated, Game.Url, Game.gameId);
@@ -967,6 +976,7 @@ namespace WP81Frontend
 
         private async void Accept_Click(object sender, RoutedEventArgs e)
         {
+            S.PlayAudio(Strings.ButtonPressSound);
             Button bs = (Button)sender;
             bs = sender as Button;
             Helpers.WebRequest _ = new Helpers.WebRequest();
@@ -988,6 +998,7 @@ namespace WP81Frontend
 
         private async void Decline_Click(object sender, RoutedEventArgs e)
         {
+            S.PlayAudio(Strings.ButtonPressSound);
             Button bs = (Button)sender;
             bs = sender as Button;
             Helpers.WebRequest _ = new Helpers.WebRequest();
