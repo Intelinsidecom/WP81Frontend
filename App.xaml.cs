@@ -15,11 +15,15 @@ using System.Windows.Threading;
 using System.Windows.Controls;
 using System.ComponentModel;
 using WP81Frontend.Helpers;
+using Newtonsoft.Json.Linq;
 
 namespace WP81Frontend
 {
     public partial class App : Application
     {
+        WebService W = new WebService();
+        public static bool ShouldRefresh = false;
+
         private static MainViewModel viewModel = null;
 
         /// <summary>
@@ -57,6 +61,8 @@ namespace WP81Frontend
             // Standard XAML initialization
             InitializeComponent();
 
+            EnsureConnectivity();
+
             // Phone-specific initialization
             InitializePhoneApplication();
 
@@ -72,6 +78,8 @@ namespace WP81Frontend
 
             // Language display initialization
             InitializeLanguage();
+
+            
 
             // Show graphics profiling information while debugging.
             if (Debugger.IsAttached)
@@ -292,5 +300,79 @@ namespace WP81Frontend
                 }
             }
         }
+
+        private async void EnsureConnectivity()
+        {
+            try
+            {
+                Helpers.WebRequest _ = new Helpers.WebRequest();
+                string w = await W.SendGETRequest(_, Strings.WWWBaseUrl);
+                if (_.Status == 500)
+                {
+                    CustomMessageBox messageBox = new CustomMessageBox()
+                    {
+                        Title = "Roblox",
+                        Message = "This App requires Internet Connectivity to Proceed",
+                        LeftButtonContent = "Retry",
+                        RightButtonContent = "Close"
+                    };
+
+                    messageBox.Dismissed += (s, e) =>
+                    {
+                        switch (e.Result)
+                        {
+                            case CustomMessageBoxResult.RightButton:
+                                Application.Current.Terminate();
+                                break;
+
+                            case CustomMessageBoxResult.LeftButton:
+                                EnsureConnectivity();
+                                ShouldRefresh = true;
+                                RootFrame.Navigate(new Uri("/MainPage.xaml?reload=" + DateTime.Now.Ticks, UriKind.Relative));
+
+                                break;
+
+                            case CustomMessageBoxResult.None:
+                                break;
+                        }
+                    };
+
+                    messageBox.Show();
+                }
+                
+            }
+            catch (Exception EX)
+            {
+                CustomMessageBox messageBox = new CustomMessageBox()
+                {
+                    Title = "Roblox",
+                    Message = "This App requires Internet Connectivity to Proceed",
+                    LeftButtonContent = "Retry",
+                    RightButtonContent = "Close"
+                };
+
+                messageBox.Dismissed += (s, e) =>
+                {
+                    switch (e.Result)
+                    {
+                        case CustomMessageBoxResult.RightButton:
+                            Application.Current.Terminate();
+                            break;
+
+                        case CustomMessageBoxResult.LeftButton:
+                            EnsureConnectivity();
+                            ShouldRefresh = true;
+                            RootFrame.Navigate(new Uri("/MainPage.xaml?reload=" + DateTime.Now.Ticks, UriKind.Relative));
+                            break;
+
+                        case CustomMessageBoxResult.None:
+                            break;
+                    }
+                };
+
+                messageBox.Show();
+            }
+        }
+        
     }
 }

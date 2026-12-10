@@ -18,7 +18,7 @@
     <phone:PhoneApplicationPage.ApplicationBar>
         <shell:ApplicationBar>
             <shell:ApplicationBarIconButton
-                IconUri="/Assets/appbtn_search.png"
+                IconUri="/Assets/SearchGames.png"
                 Text="Search Games"
                 Click="ApplicationBarIconButton_Click_1"
                 />

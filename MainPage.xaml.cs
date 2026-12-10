@@ -42,6 +42,7 @@ namespace WP81Frontend
         // Load data for the ViewModel Items
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
+            
             ProgressBarHandler(true);
             if (US.RetrieveSettingBool(UserSettings.LoggedIn) == true)
             {
@@ -134,7 +135,7 @@ namespace WP81Frontend
                 if (!hasSearchUsers)
                 {
                     settingsButton =
-                        new ApplicationBarIconButton(new Uri("/Assets/appbtn_search.png", UriKind.Relative))
+                        new ApplicationBarIconButton(new Uri("/Assets/SearchUsers.png", UriKind.Relative))
                         {
                             Text = "Search Users"
                         };
@@ -164,6 +165,8 @@ namespace WP81Frontend
             {
                 App.ViewModel.LoadData();
             }
+
+           
         }
 
         // used as a stub
@@ -832,9 +835,17 @@ namespace WP81Frontend
 
         public void SetAvatar()
         {
-            Username.Text = US.RetrieveSettingString(UserSettings.CurrentUsername);
-            ImageSource __ = new BitmapImage(new Uri(Strings.WWWBaseUrl + Strings.AvatarEndpoint + String.Format("?width=324&height=576&userId={0}&ignorePlaceMediaItems=true", US.RetrieveSettingString(UserSettings.UserID))));
-            AvatarImage.Source = __;
+            try
+            {
+                Username.Text = US.RetrieveSettingString(UserSettings.CurrentUsername);
+                ImageSource __ = new BitmapImage(new Uri(Strings.WWWBaseUrl + Strings.AvatarEndpoint + String.Format("?width=324&height=576&userId={0}&ignorePlaceMediaItems=true", US.RetrieveSettingString(UserSettings.UserID))));
+                AvatarImage.Source = __;
+            }
+            catch (Exception EX)
+            {
+                Debug.WriteLine(EX.Message);
+            }
+            
         }
 
         public async void FetchFriendsTab()
@@ -906,24 +917,31 @@ namespace WP81Frontend
 
         public async void FetchFriendRequests()
         {
-            
-            Helpers.WebRequest _ = new Helpers.WebRequest();
-            string w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.WebsiteFriendsEndpoint + String.Format("?currentPage=0&friendsType=FriendRequests&imgHeight=100&imgWidth=100&pageSize=10000&userId={0}", US.RetrieveSettingString(UserSettings.UserID)));
-            JObject __ = JSONParser.StringToJson(w);
-            List<Friend> Friends = new List<Friend>();
-            if (_.Status == 200)
+            try
             {
-                foreach (JToken Friend in __["Friends"].Children())
+                Helpers.WebRequest _ = new Helpers.WebRequest();
+                string w = await W.SendGETRequest(_, Strings.WWWBaseUrl + Strings.WebsiteFriendsEndpoint + String.Format("?currentPage=0&friendsType=FriendRequests&imgHeight=100&imgWidth=100&pageSize=10000&userId={0}", US.RetrieveSettingString(UserSettings.UserID)));
+                JObject __ = JSONParser.StringToJson(w);
+                List<Friend> Friends = new List<Friend>();
+                if (_.Status == 200)
                 {
-                    Friends.Add(new Friend((string)Friend["Username"], (int)Friend["UserId"], (string)Friend["Thumbnail"]["Url"]));
-                }
-                Requests.Header = String.Format("requests ({0})", __["TotalFriends"]);
-                RequestsStack.Children.Clear();
-                foreach (Friend Friend in Friends)
-                {
-                    AddRequest(RequestsStack, Friend.Username, Friend.AvatarUri, Friend.UserId);
+                    foreach (JToken Friend in __["Friends"].Children())
+                    {
+                        Friends.Add(new Friend((string)Friend["Username"], (int)Friend["UserId"], (string)Friend["Thumbnail"]["Url"]));
+                    }
+                    Requests.Header = String.Format("requests ({0})", __["TotalFriends"]);
+                    RequestsStack.Children.Clear();
+                    foreach (Friend Friend in Friends)
+                    {
+                        AddRequest(RequestsStack, Friend.Username, Friend.AvatarUri, Friend.UserId);
+                    }
                 }
             }
+            catch (Exception EX)
+            {
+                Debug.WriteLine(EX.Message);
+            }
+            
         }
 
         public void AddRequest(StackPanel stack, string Username, string Uri, int id)
