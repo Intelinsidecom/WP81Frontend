@@ -37,13 +37,15 @@ namespace WP81Frontend.Helpers
         public int UserId = 0;
         public string AvatarUri = "";
         public string AlternateText = "";
+        public bool Infriendship;
 
-        public Friend(string U, int UA, string A, string AT = "")
+        public Friend(string U, int UA, string A, string AT = "", bool I = false)
         {
             Username = U;
             UserId = UA;
             AvatarUri = A;
             AlternateText = AT;
+            Infriendship = I;
         }
     }
 

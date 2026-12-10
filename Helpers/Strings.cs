@@ -429,5 +429,29 @@ namespace WP81Frontend.Helpers
             }
         }
 
+        public static string UserSearchEndpoint
+        {
+            get
+            {
+                return "/search/users/search";
+            }
+        }
+
+        public static string UserFriendshipEndpoint
+        {
+            get
+            {
+                return "/search/users/relation-and-presence";
+            }
+        }
+
+        public static string FriendUserEndpoint
+        {
+            get
+            {
+                return "/search/users/add-friend";
+            }
+        }
+
     }
 }

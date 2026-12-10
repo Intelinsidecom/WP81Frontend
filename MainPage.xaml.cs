@@ -42,8 +42,10 @@ namespace WP81Frontend
         // Load data for the ViewModel Items
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
+            ProgressBarHandler(true);
             if (US.RetrieveSettingBool(UserSettings.LoggedIn) == true)
             {
+                
                 FetchUserInfo();
                 FetchFriends();
                 FetchRecentlyPLayed();
@@ -52,13 +54,14 @@ namespace WP81Frontend
                 SetAvatar();
                 FetchFriendsTab();
                 FetchFriendRequests();
+                
             }
 
 
             FetchGames();
-            
 
 
+            ProgressBarHandler(false);
 
             if (US.RetrieveSettingBool(UserSettings.LoggedIn) == false && UserSettings.TempGuest == false)
             {
@@ -136,6 +139,7 @@ namespace WP81Frontend
                             Text = "Search Users"
                         };
                     ApplicationBar.Buttons.Add(settingsButton);
+                    settingsButton.Click += ApplicationBarIconButton_Click_2;
                 }
 
                 if (!hasLogOut)
@@ -242,6 +246,11 @@ namespace WP81Frontend
         private void ApplicationBarIconButton_Click_1(object sender, EventArgs e)
         {
             NavigationService.Navigate(new Uri("/Views/Search.xaml?type=Games", UriKind.Relative));
+        }
+
+        private void ApplicationBarIconButton_Click_2(object sender, EventArgs e)
+        {
+            NavigationService.Navigate(new Uri("/Views/Search.xaml?type=Users", UriKind.Relative));
         }
 
         private void ApplicationBarMenuItem_Click(object sender, EventArgs e)
@@ -1018,6 +1027,13 @@ namespace WP81Frontend
             {
                 FetchFriendRequests();
             }
+        }
+
+        public void ProgressBarHandler(bool enable)
+        {
+            ProgressBarTop.IsEnabled = enable;
+            ProgressBarTop.IsIndeterminate = enable;
+
         }
     }
 }
